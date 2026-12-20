@@ -5,7 +5,7 @@
 @import "../styles/base/grid.css";
 
 
-/* ایجاد افکت Peg حرفه‌ای در انتهای نوار لودینگ */
+
 #nprogress .peg {
   display: block;
   position: absolute;

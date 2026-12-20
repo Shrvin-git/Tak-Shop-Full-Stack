@@ -1,366 +1,676 @@
-/* ===============================
-   OVERLAY & MODAL
-=============================== */
+
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  z-index: 99999;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
-}
-
-.attr-header {
-  color: var(--main-color);
-  font-size: 2rem;
-  padding-bottom: 1rem;
-  margin-top: 2rem;
+  padding: 2.4rem;
+  overflow-y: auto;
+  background-color: var(--admin-shadow);
+  backdrop-filter: blur(0.8rem);
+  -webkit-backdrop-filter: blur(0.8rem);
 }
 
 .modalContent {
-  background: var(--bg-color-dashboard);
-  border-radius: 12px;
-  padding: 25px;
-  width: 94%;
-  max-width: 1250px;
-  max-height: 90vh;
+  width: 100%;
+  max-width: 110rem;
+  max-height: calc(100vh - 4.8rem);
   overflow-y: auto;
-  box-shadow: 0 10px 30px #00000026;
+  padding: 3.2rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.6rem;
+  background-color: var(--bg-color-dashboard);
+  box-shadow: 0 1.6rem 4.8rem var(--box-shadow);
+  color: var(--txt-color);
   font-family: var(--primary-font);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color2) transparent;
 }
 
 .modalHeader {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 20px;
+  gap: 2rem;
+  margin-bottom: 2.8rem;
+  padding-bottom: 2.4rem;
+  border-bottom: 1px solid var(--border-color-dashboard);
+}
+
+.modalHeader__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.modalHeader__eyebrow {
+  color: var(--main-color);
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .modalHeader h2 {
-  font-size: 20px;
-  font-weight: bold;
-  color: var(--txt-color3);
+  margin: 0;
+  color: var(--txt-color);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.modalHeader p {
+  margin: 0;
+  color: var(--txt-color2);
+  font-size: 1.3rem;
+  line-height: 2.2rem;
 }
 
 .closeBtn {
-  background: none;
-  border: none;
-  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1rem;
+  background-color: var(--bg-color-dashboard2);
+  color: var(--txt-color2);
+  font-family: inherit;
+  font-size: 2.6rem;
+  line-height: 1;
   cursor: pointer;
-  color: var(--txt-color3);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
-/* ===============================
-   FORM GRID LAYOUT
-=============================== */
+.closeBtn:hover:not(:disabled) {
+  border-color: var(--unpaid);
+  background-color: var(--comment-box-dis);
+  color: var(--unpaid);
+}
+
+.closeBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 .productForm {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 2.4rem;
+}
+
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+  padding: 2.4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.2rem;
+  background-color: var(--bg-color-dashboard);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--border-color-dashboard);
+}
+
+.sectionHeader__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 1rem;
+  background-color: var(--bg-color-violet);
+  color: var(--main-color);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.sectionHeader h3 {
+  margin: 0;
+  color: var(--txt-color);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 2.4rem;
+}
+
+.sectionHeader p {
+  margin: 0.3rem 0 0;
+  color: var(--txt-color2);
+  font-size: 1.2rem;
+  line-height: 2rem;
 }
 
 .formGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-
-.formGrid input:focus {
-  background: var(--bg-color-dashboard);
-  border-color: var(--main-color);
-  box-shadow: 0 0 0 3px rgba(131, 31, 193, 0.18);
-}
-
-
-.section input {
-  width: 100%;
-  padding: 12px 14px;
-  font-size: 14px;
-  font-family: var(--primary-font);
-  background: var(--input-form-v1);
-  border: 1px solid var(--border-color-dashboard);
-  border-radius: 10px;
-  color: var(--txt);
-  outline: none;
-  transition: 0.2s ease;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
 }
 
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.8rem;
+  min-width: 0;
 }
 
 .formGroup label {
-  font-size: 15px;
   color: var(--txt-color3);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 2rem;
 }
 
-/* Improved input/select fields */
 .formGroup input,
 .formGroup select,
-.formGroup textarea {
+.formGroup textarea,
+.inlineRow input {
   width: 100%;
-  padding: 12px 14px;
-  font-size: 14px;
-  font-family: var(--primary-font);
-  background: var(--input-form-v1);
+  min-width: 0;
+  min-height: 4.6rem;
+  padding: 1.1rem 1.4rem;
   border: 1px solid var(--border-color-dashboard);
-  border-radius: 10px;
-  color: var(--txt);
+  border-radius: 0.8rem;
   outline: none;
-  transition: 0.2s ease;
+  background-color: var(--input-form);
+  color: var(--txt-color);
+  font-family: var(--primary-font);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 2rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
 .formGroup input::placeholder,
-.formGroup textarea::placeholder {
+.formGroup textarea::placeholder,
+.inlineRow input::placeholder {
   color: var(--txt-color2);
-  font-family: var(--primary-font);
+  opacity: 0.8;
 }
 
-/* Final improved focus state */
+.formGroup input:hover,
+.formGroup select:hover,
+.formGroup textarea:hover,
+.inlineRow input:hover {
+  border-color: var(--border-color2);
+}
+
 .formGroup input:focus,
 .formGroup select:focus,
-.formGroup textarea:focus {
-  background: var(--bg-color-dashboard);
+.formGroup textarea:focus,
+.inlineRow input:focus {
   border-color: var(--main-color);
-  box-shadow: 0 0 0 3px rgba(131, 31, 193, 0.18);
+  background-color: var(--bg-color-dashboard);
+  box-shadow: 0 0 0 0.3rem var(--e3ffffbd);
 }
 
 .formGroup textarea {
-  min-height: 110px;
+  min-height: 10rem;
   resize: vertical;
+}
+
+.formGroup textarea[name="description"] {
+  min-height: 16rem;
+}
+
+.formGroup select {
+  cursor: pointer;
+}
+
+.formGroup select option {
+  background-color: var(--bg-color-dashboard);
+  color: var(--txt-color);
+}
+
+.checkboxGroup {
+  justify-content: flex-end;
+}
+
+.checkboxGroup label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.6rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 0.8rem;
+  background-color: var(--bg-color-dashboard2);
+  cursor: pointer;
+}
+
+.checkboxGroup input {
+  width: 1.8rem;
+  min-width: 1.8rem;
+  height: 1.8rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--main-color);
+  cursor: pointer;
+}
+
+.checkboxGroup label span {
+  color: var(--txt-color3);
+  font-size: 1.3rem;
 }
 
 .fullWidth {
   grid-column: 1 / -1;
 }
 
-/* ===============================
-   SELECT + OPTION (Unified Font + Style)
-=============================== */
-.formGroup select {
-  font-family: var(--primary-font);
-  color: var(--txt);
-  background: var(--input-form);
-}
-
-.formGroup select option {
-  font-family: var(--primary-font);
-  background: var(--bg-color-dashboard);
-  color: var(--txt-color3);
-}
-
-.formGroup select option:disabled {
-  color: var(--txt-color2);
-}
-
-/* ===============================
-   SECTION BOXES
-=============================== */
-.section {
-  padding: 18px 22px;
-  background: var(--FBFBFB);
-  border: 1px solid var(--border-color-dashboard);
-  border-radius: 10px;
+.dynamicAttributes {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 2rem;
 }
 
-.section select {
-  width: 100%;
-  padding: 12px 14px;
-  font-size: 14px;
-  font-family: var(--primary-font);
-  background: var(--input-form-v1);
-  border: 1px solid var(--border-color-dashboard);
-  border-radius: 10px;
-  color: var(--txt);
-  outline: none;
-  transition: 0.2s ease;
-}
-
-.section select:focus {
-  background: var(--bg-color-dashboard);
-  border-color: var(--main-color);
-  box-shadow: 0 0 0 3px rgba(131, 31, 193, 0.18);
-}
-
-.section select option {
-  font-family: var(--primary-font);
-  background: var(--bg-color-dashboard);
-  color: var(--txt-color3);
-}
-
-.section select option:disabled {
-  color: var(--txt-color2);
-}
-
-.section h3 {
-  color: var(--label);
-  font-size: 15px;
-  font-weight: bold;
-  margin-bottom: 6px;
-}
-
-/* ===============================
-   INLINE ROWS
-=============================== */
-.inlineRow {
+.attributeGroup {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 1.8rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1rem;
+  background-color: var(--bg-color-dashboard2);
 }
 
-.inlineRow input {
-  flex: 1;
-  min-width: 150px;
+.attrHeader {
+  margin: 0;
+  color: var(--main-color);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2.4rem;
+}
+
+.inlineRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 1.2rem;
 }
 
 .inlineRow button {
-  padding: 8px 14px;
-  background: var(--button-color);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  font-size: 12px;
+  min-height: 4.6rem;
+  padding: 0.8rem 2rem;
+  border: 1px solid var(--main-color);
+  border-radius: 0.8rem;
+  background-color: var(--bg-color-violet);
+  color: var(--main-color);
+  font-family: var(--primary-font);
+  font-size: 1.3rem;
+  font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.inlineRow button:hover {
-  opacity: 0.9;
+.inlineRow button:hover:not(:disabled) {
+  border-color: var(--levelC698E2);
+  background-color: var(--accordion-open-bg-color);
 }
 
-/* ===============================
-   LISTS
-=============================== */
-.section ul,
+.inlineRow button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .attributeList {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.section li {
-  background: var(--bg-color-dashboard2);
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  color: var(--txt);
+.attributeList li {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 0.8rem;
+  background-color: var(--bg-color-dashboard2);
+  color: var(--txt-color3);
+  font-size: 1.3rem;
 }
 
-.section li button {
-  background: none;
-  border: none;
-  color: rgb(211, 0, 0);
+.attributeList li > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.attributeList li strong {
+  color: var(--txt-color);
+}
+
+.attributeList li button {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--comment-dis);
+  border-radius: 0.6rem;
+  background-color: var(--comment-box-dis);
+  color: var(--comment-dis);
+  font-family: inherit;
+  font-size: 1.2rem;
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
-/* ===============================
-   TAG STYLE
-=============================== */
+.attributeList li button:hover {
+  background-color: var(--comment-box-wrapper);
+}
+
 .tagList {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0.8rem;
 }
 
 .tagItem {
-  background: var(--bg-color-dashboard2);
-  color: var(--txt);
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 0.8rem;
+  min-height: 3.6rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 0.8rem;
+  background-color: var(--bg-color-violet);
+  color: var(--main-color);
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .tagItem button {
-  background: none;
-  border: none;
-  color: red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: var(--unpaid);
+  font-family: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
   cursor: pointer;
-  font-size: 13px;
 }
 
-/* ===============================
-   ACTION BUTTONS
-=============================== */
+.fileUpload {
+  position: relative;
+  min-width: 0;
+}
+
+.fileUpload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fileUpload label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 15rem;
+  padding: 2.4rem;
+  border: 1px dashed var(--levelC698E2);
+  border-radius: 1rem;
+  background-color: var(--bg-color-dashboard2);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.fileUpload label:hover {
+  border-color: var(--main-color);
+  background-color: var(--bg-color-violet);
+}
+
+.fileUpload input:focus-visible + label {
+  outline: 2px solid var(--main-color);
+  outline-offset: 0.3rem;
+}
+
+.fileUpload__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1.2rem;
+  background-color: var(--bg-color-violet);
+  color: var(--main-color);
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.fileUpload label strong {
+  color: var(--txt-color);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.fileUpload label > span:last-child {
+  color: var(--txt-color2);
+  font-size: 1.2rem;
+}
+
 .actions {
+  position: sticky;
+  bottom: -3.2rem;
+  z-index: 5;
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 18px;
+  gap: 1.2rem;
+  margin: 0 -3.2rem -3.2rem;
+  padding: 1.8rem 3.2rem;
+  border-top: 1px solid var(--border-color-dashboard);
+  background-color: var(--bg-color-dashboard);
 }
 
 .actions button {
-  padding: 10px 18px;
-  border: none;
-  border-radius: 8px;
+  min-width: 13rem;
+  min-height: 4.6rem;
+  padding: 0.8rem 2rem;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  font-family: var(--primary-font);
+  font-size: 1.3rem;
+  font-weight: 700;
   cursor: pointer;
-  font-size: 13px;
-  transition: 0.2s;
+  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
 }
 
-.actions button:first-child {
-  background: #e0e0e0;
-  color: #000;
+.cancelButton {
+  border-color: var(--border-color-dashboard) !important;
+  background-color: var(--bg-color-dashboard2);
+  color: var(--txt-color3);
 }
 
-.actions button:last-child {
-  background: var(--button-color);
-  color: #fff;
+.cancelButton:hover:not(:disabled) {
+  border-color: var(--border-color2) !important;
+  background-color: var(--table-hover);
 }
 
-.actions button:hover {
-  opacity: 0.9;
+.submitButton {
+  border-color: var(--main-color) !important;
+  background-color: var(--main-color);
+  color: var(--admin-switch-bg);
 }
 
-/* ===============================
-   RESPONSIVE
-=============================== */
-@media (max-width: 900px) {
-  .formGrid {
-    grid-template-columns: 1fr;
-  }
+.submitButton:hover:not(:disabled) {
+  background-color: var(--s5D1689);
+}
 
+.actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 992px) {
   .modalContent {
-    padding: 22px;
-  }
-
-  .section {
-    padding: 16px;
-  }
-}
-
-@media (max-width: 600px) {
-  .modalContent {
-    padding: 15px;
-  }
-
-  .inlineRow {
-    flex-direction: column;
-  }
-
-  .inlineRow input {
-    width: 100%;
+    max-width: 85rem;
+    padding: 2.4rem;
   }
 
   .actions {
-    flex-direction: column;
+    bottom: -2.4rem;
+    margin: 0 -2.4rem -2.4rem;
+    padding: 1.6rem 2.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .overlay {
+    padding: 1.6rem;
+  }
+
+  .modalContent {
+    max-height: calc(100vh - 3.2rem);
+    padding: 2rem;
+    border-radius: 1.2rem;
+  }
+
+  .formSection {
+    padding: 1.8rem;
+  }
+
+  .productForm {
+    gap: 1.6rem;
+  }
+
+  .formGrid {
+    gap: 1.6rem;
+  }
+
+  .actions {
+    bottom: -2rem;
+    margin: 0 -2rem -2rem;
+    padding: 1.4rem 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .overlay {
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .modalContent {
+    max-height: calc(100vh - 2rem);
+    padding: 1.6rem;
+  }
+
+  .modalHeader {
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .modalHeader h2 {
+    font-size: 1.9rem;
+  }
+
+  .modalHeader p {
+    font-size: 1.2rem;
+  }
+
+  .closeBtn {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .formSection {
+    gap: 1.6rem;
+    padding: 1.4rem;
+  }
+
+  .sectionHeader {
+    gap: 1rem;
+  }
+
+  .sectionHeader__number {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .sectionHeader h3 {
+    font-size: 1.4rem;
+  }
+
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1.2rem;
+  }
+
+  .inlineRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inlineRow button {
+    grid-column: 1 / -1;
+  }
+
+  .actions {
+    bottom: -1.6rem;
+    margin: 0 -1.6rem -1.6rem;
+    padding: 1.2rem 1.6rem;
   }
 
   .actions button {
-    width: 100%;
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+@media (max-width: 400px) {
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checkboxGroup {
+    grid-column: 1 / -1;
+  }
+
+  .attributeList li {
+    align-items: flex-start;
+  }
+
+  .actions {
+    gap: 0.8rem;
+  }
+
+  .actions button {
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closeBtn,
+  .formGroup input,
+  .formGroup select,
+  .formGroup textarea,
+  .inlineRow input,
+  .inlineRow button,
+  .attributeList li button,
+  .fileUpload label,
+  .actions button {
+    transition: none;
   }
 }

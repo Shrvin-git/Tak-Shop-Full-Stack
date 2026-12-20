@@ -10,11 +10,11 @@
 .profile-content-wrapper {
   display: flex;
   justify-content: space-between;
-  gap: 3rem;
-  margin-top: 13rem;
+  gap: 2rem;
+  margin-top: 11rem;
 }
 .user-panel-container {
-  width: 72%;
+  width: 75%;
 }
 #edit-info {
   display: flex;
@@ -122,6 +122,9 @@
 
 /* =========================================================================================== */
 @media screen and (max-width: 768px) {
+  .user-panel-container{
+    width: 100%;
+  }
 }
 
 /* =========================================================================================== */

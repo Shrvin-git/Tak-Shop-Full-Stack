@@ -1,66 +1,84 @@
+
+.dashboard-card-elem {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  min-height: 16rem;
+  padding: 1.6rem;
+  background-color: var(--bg-color-dashboard);
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.2rem;
+  box-shadow: 0 0.4rem 1.6rem var(--box-shadow);
+}
+
 .item-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.2rem;
+  color: var(--txt-color);
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
-.item-top span:nth-child(2) {
-  cursor: pointer;
+.item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 1rem;
+  background-color: var(--bg-color-violet);
 }
+
+.item-icon img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
 .box_active {
-  background-color: #370d51 !important;
+  background-color: var(--bg-color-violet);
+  border-color: var(--levelC698E2);
 }
 
 .box_active_title {
-  color: white !important;
-}
-.dashboard-card-elem {
-  width: 25%;
-  height: 16rem;
-  border-radius: 4px;
-  padding: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.dashboard-card-elem,
-.dashboard-card {
-  box-shadow: 0px 0px 10px 0px #9124d41a;
-  background-color: var(--bg-color-dashboard);
-}
-
-.item-2 {
-}
-
-.card,
-.chart-card,
-.card-chhart,
-.donut-box {
-  padding: 0 2.3rem !important;
+  color: var(--txt-color) !important;
 }
 
 .card-chhart {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.2rem;
   width: 100%;
-  padding: 0 2.4rem;
+  min-width: 0;
+  padding: 0;
 }
 
 .lol {
-  text-align: center;
+  flex: 1;
+  min-width: 0;
+  text-align: right;
 }
 
 .lol h4 {
-  font-size: 1.8rem;
-  font-weight: bold;
-  color: var(--svg-color);
+  margin: 0 0 0.8rem;
+  color: var(--txt-color);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .lol p {
-  font-size: 12px;
-  color: var(--c737373);
+  margin: 0;
+  color: var(--txt-color2);
+  font-size: 1.2rem;
+  line-height: 1.8;
 }
 
 .today-order {
@@ -68,56 +86,113 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 10rem;
-  height: 10rem;
+  flex: 0 0 9.3rem;
+  width: 9.3rem;
+  height: 9.3rem;
 }
 
-.today-order-num,
-.chart-percentage {
+.today-order-num {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  width: 3.6rem;
+  height: 3.6rem;
   margin: auto;
-  font-family: yekan-semibold;
-  font-size: 18px;
   color: var(--main-color);
+  font-family: var(--primary-font);
+  font-size: 1.6rem;
+  font-weight: 700;
 }
 
-.today-order-num,
 .chart-percentage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  margin: auto;
-  font-family: yekan-semibold;
-  font-size: 18px;
   color: var(--main-color);
+  font-family: var(--primary-font);
+  font-size: 1.6rem;
+  font-weight: 700;
 }
 
-/* =========================================================================================== */
-@media screen and (max-width: 1400px) {
+.dashboard-card {
+  width: 100%;
+  min-width: 0;
+  background-color: var(--bg-color-dashboard);
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.2rem;
+  box-shadow: 0 0.4rem 1.6rem var(--box-shadow);
+}
+
+.item-2 {
+  min-width: 0;
+}
+
+.card,
+.chart-card,
+.donut-box {
+  min-width: 0;
+  padding: 0 2.3rem;
+}
+
+@media (max-width: 576px) {
   .dashboard-card-elem {
-    width: 48.5%;
+    min-height: 15rem;
+    padding: 1.2rem;
+  }
+
+  .item-top {
+    gap: 0.8rem;
+    font-size: 1.2rem;
+  }
+
+  .item-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .item-icon img {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .card-chhart {
+    gap: 0.4rem;
+  }
+
+  .today-order {
+    flex-basis: 7.5rem;
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  .lol h4 {
+    font-size: 1.7rem;
+  }
+
+  .lol p {
+    font-size: 1.1rem;
   }
 }
 
-@media screen and (max-width: 576px) {
-  .dashboard-card-elem,
-  .dashboard-card {
+@media (max-width: 400px) {
+  .dashboard-card-elem {
+    min-height: 14rem;
+    padding: 1rem;
+  }
+
+  .card-chhart {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .lol {
     width: 100%;
+    text-align: center;
+  }
+
+  .today-order {
+    flex-basis: 7rem;
+    width: 7rem;
+    height: 7rem;
   }
 }

@@ -1,143 +1,247 @@
 .ticketDetails {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 2.4rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
   flex-wrap: wrap;
+  gap: 1.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--border-color-dashboard);
+}
+
+.headerInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: var(--txt-color2);
+  font-size: 1.2rem;
+  line-height: 2rem;
+  font-weight: 500;
 }
 
 .title {
-  font-size: 24px;
-  font-weight: 900;
-  color: var(--txt-color3);
-  margin-bottom: 8px;
+  margin: 0 0 0.8rem;
+  color: var(--txt-color);
+  font-size: 1.8rem;
+  line-height: 2.8rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .subtitle {
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
   color: var(--txt-color2);
-  line-height: 1.9;
+  font-size: 1.4rem;
+  line-height: 2.4rem;
+}
+
+.subtitle strong {
+  color: var(--txt-color3);
+  font-weight: 600;
 }
 
 .headerActions {
   display: flex;
   align-items: center;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 0.8rem;
 }
 
 .backBtn,
 .closeBtn,
 .sendBtn {
-  border: none;
-  outline: none;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 800;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 4.8rem;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  font-family: var(--primary-font);
+  font-size: 1.4rem;
+  line-height: 2.4rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.backBtn svg,
+.closeBtn svg,
+.sendBtn svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
 }
 
 .backBtn {
-  background: var(--bg-color-dashboard2);
+  border-color: var(--border-color-dashboard);
+  background-color: var(--bg-color-dashboard2);
   color: var(--txt-color3);
-  border: 1px solid var(--border-color-dashboard);
 }
 
 .backBtn:hover {
-  background: var(--bg-color);
+  border-color: var(--border-color2);
+  background-color: var(--table-hover);
 }
 
 .closeBtn {
-  background: linear-gradient(135deg, var(--admin-grad-1), var(--admin-grad-2));
-  color: #fff;
+  border-color: var(--unpaid);
+  background-color: var(--table-tr-reject);
+  color: var(--unpaid);
 }
 
 .closeBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px var(--admin-shadow);
+  background-color: var(--unpaid);
+  color: var(--bg-Body);
 }
 
 .infoCard {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  background: var(--bg-color-dashboard);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
+  padding: 1.6rem;
   border: 1px solid var(--border-color-dashboard);
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  border-radius: 1.6rem;
+  background-color: var(--bg-color-dashboard);
+  box-shadow: 0 0.8rem 2.4rem var(--box-shadow);
 }
 
 .infoItem {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--txt-color2);
-  font-size: 14px;
   flex-wrap: wrap;
+  gap: 0.8rem;
+  min-width: 0;
+  color: var(--txt-color2);
+  font-size: 1.4rem;
+  line-height: 2.4rem;
 }
 
-.infoItem svg {
+.infoItem > svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
   color: var(--main-color);
-  font-size: 18px;
 }
 
 .infoItem strong {
+  min-width: 0;
   color: var(--txt-color3);
-  font-weight: 800;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .status {
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: fit-content;
+  padding: 0.4rem 1.6rem;
+  border-radius: 999rem;
+  font-size: 1.2rem;
+  line-height: 2rem;
+  font-weight: 600;
 }
 
 .answered {
-  background-color: var(--ECFFEA);
-  color: #12de00;
+  background-color: var(--table-tr-accept);
+  color: var(--delivered);
 }
 
 .closed {
-  background-color: var(--380F0F);
-  color: #ff3b3b;
+  background-color: var(--table-tr-reject);
+  color: var(--unpaid);
 }
 
-.open {
+.open,
+.pending {
   background-color: var(--FFF2D5);
-  color: #ffae00;
+  color: var(--processing);
 }
 
 .conversation {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  background: var(--bg-color-dashboard);
-  border-radius: 24px;
-  padding: 24px;
+  gap: 1.6rem;
+  min-width: 0;
+  padding: 2.4rem;
   border: 1px solid var(--border-color-dashboard);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  border-radius: 1.6rem;
+  background-color: var(--bg-color-dashboard);
+  box-shadow: 0 0.8rem 2.4rem var(--box-shadow);
+}
+
+.conversationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--border-color-dashboard);
+}
+
+.conversationTitle {
+  margin: 0;
+  color: var(--txt-color);
+  font-size: 1.6rem;
+  line-height: 2.4rem;
+  font-weight: 700;
+}
+
+.conversationSubtitle {
+  margin: 0.8rem 0 0;
+  color: var(--txt-color2);
+  font-size: 1.2rem;
+  line-height: 2rem;
+}
+
+.messageCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.4rem;
+  padding: 0.4rem 1.6rem;
+  border-radius: 999rem;
+  background-color: var(--bg-color-violet);
+  color: var(--label);
+  font-size: 1.2rem;
+  line-height: 2rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.messagesList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  min-width: 0;
 }
 
 .messageRow {
   display: flex;
   width: 100%;
+  min-width: 0;
 }
 
 .userRow {
@@ -150,112 +254,211 @@
 
 .messageBubble {
   max-width: 75%;
-  padding: 16px 18px;
-  border-radius: 18px;
-  line-height: 2;
+  min-width: 0;
+  padding: 1.6rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.6rem;
+  line-height: 2.4rem;
 }
 
 .userBubble {
-  background: var(--bg-color-dashboard2);
-  border-top-right-radius: 4px;
+  border-top-right-radius: 0.8rem;
+  background-color: var(--bg-color-dashboard2);
   color: var(--txt-color3);
-  border: 1px solid var(--border-color-dashboard);
 }
 
 .adminBubble {
-  background: linear-gradient(
-    135deg,
-    rgba(60, 130, 255, 0.14),
-    rgba(122, 60, 255, 0.1)
-  );
-  border-top-left-radius: 4px;
+  border-color: var(--levelC698E2);
+  border-top-left-radius: 0.8rem;
+  background-color: var(--bg-color-violet);
   color: var(--txt-color3);
-  border: 1px solid rgba(60, 130, 255, 0.12);
 }
 
 .messageHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.6rem;
+  margin-bottom: 0.8rem;
 }
 
 .messageHeader strong {
-  font-size: 14px;
-  font-weight: 800;
   color: var(--txt-color3);
+  font-size: 1.4rem;
+  line-height: 2.4rem;
+  font-weight: 700;
 }
 
 .messageHeader span {
   color: var(--txt-color2);
-  font-size: 12px;
+  font-size: 1.2rem;
+  line-height: 2rem;
 }
 
 .messageText {
   margin: 0;
-  font-size: 14px;
   color: var(--txt-color3);
+  font-size: 1.4rem;
+  line-height: 2.8rem;
   white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .replyInlineBox {
-  margin-top: 8px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-color-dashboard);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 1.6rem;
+  min-width: 0;
+  margin-top: 0.8rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border-color-dashboard);
+}
+
+.replyHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
 }
 
 .replyLabel {
-  display: inline-block;
-  margin-bottom: 14px;
-  font-size: 15px;
-  font-weight: 800;
+  margin: 0;
   color: var(--txt-color3);
+  font-size: 1.6rem;
+  line-height: 2.4rem;
+  font-weight: 700;
+}
+
+.replyHeading span {
+  color: var(--txt-color2);
+  font-size: 1.2rem;
+  line-height: 2rem;
 }
 
 .textarea {
   width: 100%;
-  min-height: 140px;
-  resize: vertical;
+  min-height: 16rem;
+  padding: 1.6rem;
   border: 1px solid var(--border-color-dashboard);
+  border-radius: 0.8rem;
   outline: none;
-  border-radius: 16px;
-  padding: 16px;
-  background: var(--bg-color);
+  resize: vertical;
+  background-color: var(--input-form);
   color: var(--txt-color3);
-  font-size: 14px;
-  line-height: 2;
-  font-family: yekan;
+  font-family: var(--primary-font);
+  font-size: 1.4rem;
+  line-height: 2.8rem;
+  transition:
+    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .textarea::placeholder {
   color: var(--txt-color2);
-  font-family: yekan;
+  font-family: var(--primary-font);
+}
+
+.textarea:hover {
+  border-color: var(--border-color2);
+}
+
+.textarea:focus {
+  border-color: var(--main-color);
+  background-color: var(--bg-color-dashboard);
+  box-shadow: 0 0 0 0.4rem var(--e3ffffbd);
+}
+
+.textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .replyActions {
-  margin-top: 16px;
   display: flex;
   justify-content: flex-end;
 }
 
 .sendBtn {
-  background: var(--main-color);
-  color: #fff;
+  background-color: var(--button-color);
+  color: var(--bg-Body);
 }
 
-.sendBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(131, 31, 193, 0.24);
+.sendBtn:hover:not(:disabled) {
+  background-color: var(--main-color);
+  box-shadow: 0 0.8rem 2.4rem var(--box-shadow);
 }
 
-@media (max-width: 992px) {
+.sendBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.closedNotice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  padding: 1.6rem;
+  border: 1px solid var(--unpaid);
+  border-radius: 0.8rem;
+  background-color: var(--table-tr-reject);
+  color: var(--unpaid);
+  font-size: 1.4rem;
+  line-height: 2.4rem;
+  text-align: center;
+}
+
+.closedNotice svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+}
+
+.loadingState,
+.errorState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 16rem;
+  margin: 0;
+  padding: 2.4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.6rem;
+  background-color: var(--bg-color-dashboard);
+  color: var(--txt-color2);
+  font-size: 1.4rem;
+  line-height: 2.4rem;
+  text-align: center;
+}
+
+@media (max-width: 1200px) {
   .infoCard {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .messageBubble {
+    max-width: 85%;
+  }
+}
+
+@media (max-width: 768px) {
+  .ticketDetails {
+    gap: 1.6rem;
+  }
+
+  .header {
+    gap: 1.6rem;
+  }
+
+  .infoCard {
+    gap: 1.6rem;
+    padding: 1.6rem;
+  }
+
+  .conversation {
+    padding: 1.6rem;
   }
 
   .messageBubble {
@@ -264,8 +467,8 @@
 }
 
 @media (max-width: 576px) {
-  .infoCard {
-    grid-template-columns: 1fr;
+  .ticketDetails {
+    gap: 1.6rem;
   }
 
   .header {
@@ -277,25 +480,71 @@
   }
 
   .backBtn,
-  .closeBtn,
-  .sendBtn {
+  .closeBtn {
+    flex: 1;
+  }
+
+  .title {
+    font-size: 1.6rem;
+    line-height: 2.4rem;
+  }
+
+  .infoCard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+    padding: 1.6rem;
+  }
+
+  .infoItem {
+    gap: 0.8rem;
+    font-size: 1.2rem;
+    line-height: 2rem;
+  }
+
+  .infoItem strong {
     width: 100%;
-    justify-content: center;
+    padding-right: 2.4rem;
+  }
+
+  .conversation {
+    padding: 1.6rem;
+    gap: 1.6rem;
+  }
+
+  .conversationHeader {
+    align-items: flex-start;
   }
 
   .messageBubble {
     max-width: 100%;
+    padding: 1.6rem;
+  }
+
+  .messageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .replyActions {
+    width: 100%;
+  }
+
+  .sendBtn {
+    width: 100%;
+  }
+
+  .closedNotice {
+    align-items: flex-start;
+    text-align: right;
   }
 }
 
-/* TicketDetails.module.css */
-.closedNotice {
-  margin-top: 16px;
-  padding: 12px 14px;
-  background-color: var(--380F0F);
-  color: #bc2828;
-  border-radius: 10px;
-  font-size: 14px;
-  display: flex;
-  justify-content: center;
+@media (prefers-reduced-motion: reduce) {
+  .backBtn,
+  .closeBtn,
+  .sendBtn,
+  .textarea {
+    transition: none;
+  }
 }

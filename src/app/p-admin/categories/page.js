@@ -1,16 +1,13 @@
 "use client";
 
-import ShowAll from "@/components/modules/showAll/ShowAll";
-import Box from "@/components/templates/admin-panel/comments/Box";
-import Table from "@/components/templates/admin-panel/comments/Table";
-import styles from "@/styles/p-admin/category.module.css";
 import { showSwal } from "@/utils/helper";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import styles from "@/styles/p-admin/category.module.css";
 
 function Page() {
   const router = useRouter();
-  // فرم اصلی دسته‌بندی
+
   const [form, setForm] = useState({
     title: "",
     slug: "",
@@ -21,106 +18,163 @@ function Page() {
     description: "",
   });
 
-  // ورودی‌های موقت attribute
   const [attributeName, setAttributeName] = useState("");
   const [attributeValue, setAttributeValue] = useState("");
   const [attributes, setAttributes] = useState([]);
 
-  // هندلر عمومی برای همه اینپوت‌ها و سلکت‌ها
+  const [filterName, setFilterName] = useState("");
+  const [filterLabel, setFilterLabel] = useState("");
+  const [filterType, setFilterType] = useState("select");
+  const [filters, setFilters] = useState([]);
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
+
     setForm((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: name === "parent" ? value || null : value,
     }));
   };
 
-  const addAttribute = (e) => {
-    e.preventDefault();
+  const addAttribute = () => {
+    const name = attributeName.trim();
+    const label = attributeValue.trim();
 
-    if (!attributeName.trim() || !attributeValue.trim()) return;
+    if (!name || !label) return;
 
-    setAttributes((prev) => [
-      ...prev,
-      { name: attributeName.trim(), label: attributeValue.trim() },
-    ]);
+    if (attributes.some((attribute) => attribute.name === name)) {
+      showSwal("تکراری", "این خصوصیت قبلاً اضافه شده است.", "warning");
+      return;
+    }
 
-    // خالی کردن اینپوت‌های attribute بعد از افزودن
+    setAttributes((prev) => [...prev, { name, label }]);
     setAttributeName("");
     setAttributeValue("");
+  };
 
-    // اگر خواستی ببینی:
-    console.log("attributes =>", [
-      ...attributes,
-      { name: attributeName.trim(), label: attributeValue.trim() },
-    ]);
+  const removeAttribute = (index) => {
+    setAttributes((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const addFilter = () => {
+    const name = filterName.trim();
+    const label = filterLabel.trim();
+
+    if (!name || !label) return;
+
+    if (filters.some((filter) => filter.name === name)) {
+      showSwal("تکراری", "این فیلتر قبلاً اضافه شده است.", "warning");
+      return;
+    }
+
+    setFilters((prev) => [...prev, { name, label, type: filterType }]);
+    setFilterName("");
+    setFilterLabel("");
+    setFilterType("select");
+  };
+
+  const removeFilter = (index) => {
+    setFilters((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (isSubmitting) return;
+
     const payload = {
       ...form,
       attributes,
-      filters: [],
+      filters,
     };
 
-    const res = await fetch(`/api/category`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    try {
+      setIsSubmitting(true);
 
-    const data = await res.json();
-    if (res.status === 201) {
-      showSwal(
-        "موفق",
-        "دسته بندی با موفقیت ساخته شد",
-        "success",
-        "مرسی",
-        () => {
-          router.push("/p-admin/category");
+      const res = await fetch("/api/category", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (res.status === 201) {
+        showSwal(
+          "موفق",
+          "دسته‌بندی با موفقیت ساخته شد.",
+          "success",
+          "مرسی",
+          () => router.push("/p-admin/category"),
+        );
+      } else {
+        showSwal(
+          "خطا",
+          data.message || "ساخت دسته‌بندی با مشکل مواجه شد.",
+          "error",
+        );
+      }
+    } catch (error) {
+      showSwal(
+        "خطای شبکه",
+        "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.",
+        "error",
       );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <div className={styles["admin-page"]}>
       <div className={styles["admin-page__content"]}>
-        <div className={styles["admin-page__content"]}>
-          <div className={styles["category-create"]}>
+        <div className={styles["category-create"]}>
+          <div className={styles["category-heading"]}>
             <h2 className={styles["category-title"]}>ایجاد دسته‌بندی جدید</h2>
+            <p className={styles["category-subtitle"]}>
+              اطلاعات دسته‌بندی و مشخصات مربوط به آن را وارد کنید.
+            </p>
+          </div>
 
-            <form className={styles["category-form"]} onSubmit={handleSubmit}>
-              {/* Row 1: Title + Slug */}
+          <form className={styles["category-form"]} onSubmit={handleSubmit}>
+            <section className={styles["form-section"]}>
+              <h3 className={styles["section-title"]}>اطلاعات اصلی</h3>
+
               <div className={styles["row"]}>
                 <div className={styles["form-group"]}>
-                  <label>عنوان دسته</label>
+                  <label htmlFor="category-title">عنوان دسته</label>
                   <input
+                    id="category-title"
                     name="title"
                     value={form.title}
                     onChange={handleChange}
                     placeholder="مثلاً پوشاک مردانه"
+                    required
                   />
                 </div>
 
                 <div className={styles["form-group"]}>
-                  <label>اسلاگ (Slug)</label>
+                  <label htmlFor="category-slug">اسلاگ (Slug)</label>
                   <input
+                    id="category-slug"
                     name="slug"
                     value={form.slug}
                     onChange={handleChange}
                     placeholder="مثلاً men-clothes"
+                    required
                   />
                 </div>
               </div>
 
-              {/* Row 2: Icon + Image */}
               <div className={styles["row"]}>
                 <div className={styles["form-group"]}>
-                  <label>آیکون</label>
+                  <label htmlFor="category-icon">آیکون</label>
                   <input
+                    id="category-icon"
                     name="icon"
                     value={form.icon}
                     onChange={handleChange}
@@ -129,8 +183,9 @@ function Page() {
                 </div>
 
                 <div className={styles["form-group"]}>
-                  <label>تصویر بنر</label>
+                  <label htmlFor="category-banner">تصویر بنر</label>
                   <input
+                    id="category-banner"
                     name="banner"
                     value={form.banner}
                     onChange={handleChange}
@@ -139,23 +194,23 @@ function Page() {
                 </div>
               </div>
 
-              {/* Row 3: Parent + Status */}
               <div className={styles["row"]}>
                 <div className={styles["form-group"]}>
-                  <label>دسته مادر</label>
+                  <label htmlFor="category-parent">دسته مادر</label>
                   <select
+                    id="category-parent"
                     name="parent"
-                    value={form.parent}
+                    value={form.parent ?? ""}
                     onChange={handleChange}
                   >
-                    <option value="">بدون مادر</option>
-                    {/* بعداً دسته‌های واقعی رو map می‌کنی */}
+                    <option value="">بدون دسته مادر</option>
                   </select>
                 </div>
 
                 <div className={styles["form-group"]}>
-                  <label>وضعیت</label>
+                  <label htmlFor="category-status">وضعیت</label>
                   <select
+                    id="category-status"
                     name="status"
                     value={form.status}
                     onChange={handleChange}
@@ -166,81 +221,184 @@ function Page() {
                 </div>
               </div>
 
-              {/* Description – Full width */}
               <div className={styles["form-group"]}>
-                <label>توضیحات</label>
+                <label htmlFor="category-description">توضیحات</label>
                 <textarea
+                  id="category-description"
                   name="description"
                   value={form.description}
                   onChange={handleChange}
-                  placeholder="توضیحات دسته..."
-                ></textarea>
+                  placeholder="توضیحات دسته‌بندی را وارد کنید..."
+                  rows={5}
+                />
+              </div>
+            </section>
+
+            <section className={styles["form-section"]}>
+              <div className={styles["section-heading"]}>
+                <div>
+                  <h3 className={styles["section-title"]}>
+                    خصوصیات (Attributes)
+                  </h3>
+                  <p className={styles["section-description"]}>
+                    ویژگی‌هایی که برای محصولات این دسته‌بندی در نظر گرفته
+                    می‌شوند.
+                  </p>
+                </div>
+                <span className={styles["section-count"]}>
+                  {attributes.length} خصوصیت
+                </span>
               </div>
 
-              {/* ATTRIBUTES */}
-              <div className={styles["section-box"]}>
-                <h3 className={styles["section-title"]}>
-                  خصوصیات (Attributes)
-                </h3>
-
-                <div className={styles["attribute-item"]}>
+              <div className={styles["dynamic-fields"]}>
+                <div className={styles["form-group"]}>
+                  <label htmlFor="attribute-name">نام خصوصیت</label>
                   <input
+                    id="attribute-name"
                     value={attributeName}
                     onChange={(e) => setAttributeName(e.target.value)}
-                    placeholder="name (مثل cpu)"
+                    placeholder="مثلاً cpu"
                   />
+                </div>
+
+                <div className={styles["form-group"]}>
+                  <label htmlFor="attribute-label">عنوان خصوصیت</label>
                   <input
+                    id="attribute-label"
                     value={attributeValue}
                     onChange={(e) => setAttributeValue(e.target.value)}
-                    placeholder="label (مثل پردازنده)"
+                    placeholder="مثلاً پردازنده"
                   />
-
-                  {/* نمایش لیست Attributeها (اختیاری ولی مفید) */}
-                  {attributes.length > 0 && (
-                    <ul className={styles["attribute-list"]}>
-                      {attributes.map((attr, index) => (
-                        <li key={index}>
-                          <code>{attr.name}</code> - {attr.label}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
 
                 <button
-                  onClick={addAttribute}
                   type="button"
                   className={styles["add-btn"]}
+                  onClick={addAttribute}
                 >
-                  + افزودن خصوصیت
+                  افزودن خصوصیت
                 </button>
               </div>
 
-              {/* FILTERS */}
-              <div className={styles["section-box"]}>
-                <h3 className={styles["section-title"]}>فیلترها (Filters)</h3>
+              {attributes.length > 0 && (
+                <div className={styles["item-list"]}>
+                  {attributes.map((attribute, index) => (
+                    <div
+                      className={styles["dynamic-item"]}
+                      key={attribute.name}
+                    >
+                      <div className={styles["dynamic-item-info"]}>
+                        <code>{attribute.name}</code>
+                        <span>{attribute.label}</span>
+                      </div>
 
-                <div className={styles["filter-item"]}>
-                  <input placeholder="name (مثل brand)" />
-                  <input placeholder="label (مثل برند)" />
+                      <button
+                        type="button"
+                        className={styles["remove-btn"]}
+                        onClick={() => removeAttribute(index)}
+                        aria-label={`حذف خصوصیت ${attribute.label}`}
+                      >
+                        حذف
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
 
-                  <select>
+            <section className={styles["form-section"]}>
+              <div className={styles["section-heading"]}>
+                <div>
+                  <h3 className={styles["section-title"]}>فیلترها (Filters)</h3>
+                  <p className={styles["section-description"]}>
+                    فیلترهایی که کاربران برای محدود کردن محصولات استفاده
+                    می‌کنند.
+                  </p>
+                </div>
+                <span className={styles["section-count"]}>
+                  {filters.length} فیلتر
+                </span>
+              </div>
+
+              <div className={styles["dynamic-fields"]}>
+                <div className={styles["form-group"]}>
+                  <label htmlFor="filter-name">نام فیلتر</label>
+                  <input
+                    id="filter-name"
+                    value={filterName}
+                    onChange={(e) => setFilterName(e.target.value)}
+                    placeholder="مثلاً brand"
+                  />
+                </div>
+
+                <div className={styles["form-group"]}>
+                  <label htmlFor="filter-label">عنوان فیلتر</label>
+                  <input
+                    id="filter-label"
+                    value={filterLabel}
+                    onChange={(e) => setFilterLabel(e.target.value)}
+                    placeholder="مثلاً برند"
+                  />
+                </div>
+
+                <div className={styles["form-group"]}>
+                  <label htmlFor="filter-type">نوع فیلتر</label>
+                  <select
+                    id="filter-type"
+                    value={filterType}
+                    onChange={(e) => setFilterType(e.target.value)}
+                  >
                     <option value="select">Select</option>
                     <option value="range">Range</option>
                     <option value="checkbox">Checkbox</option>
                   </select>
                 </div>
 
-                <button type="button" className={styles["add-btn"]}>
-                  + افزودن فیلتر
+                <button
+                  type="button"
+                  className={styles["add-btn"]}
+                  onClick={addFilter}
+                >
+                  افزودن فیلتر
                 </button>
               </div>
 
-              <button type="submit" className={styles["submit-btn"]}>
-                ذخیره دسته‌بندی
+              {filters.length > 0 && (
+                <div className={styles["item-list"]}>
+                  {filters.map((filter, index) => (
+                    <div className={styles["dynamic-item"]} key={filter.name}>
+                      <div className={styles["dynamic-item-info"]}>
+                        <code>{filter.name}</code>
+                        <span>{filter.label}</span>
+                        <span className={styles["filter-type"]}>
+                          {filter.type}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        className={styles["remove-btn"]}
+                        onClick={() => removeFilter(index)}
+                        aria-label={`حذف فیلتر ${filter.label}`}
+                      >
+                        حذف
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            <div className={styles["form-actions"]}>
+              <button
+                type="submit"
+                className={styles["submit-btn"]}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "در حال ذخیره..." : "ذخیره دسته‌بندی"}
               </button>
-            </form>
-          </div>
+            </div>
+          </form>
         </div>
       </div>
     </div>

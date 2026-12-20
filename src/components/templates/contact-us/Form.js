@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -12,12 +13,12 @@ function Form() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   const submitMessage = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
     setError("");
-    setSuccess("");
 
     const trimmedFullName = fullName.trim();
     const trimmedEmail = email.trim().toLowerCase();
@@ -25,17 +26,18 @@ function Form() {
     const trimmedOrderCode = orderCode.trim();
     const trimmedMessage = message.trim();
 
-    // ✅ Validation
     if (trimmedFullName.length < 3) {
-      showSwal("خطا", "نام معتیر وارد کنید", "error", "حله");
+      return setError("لطفاً نام و نام خانوادگی معتبر وارد کنید.");
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     if (!emailRegex.test(trimmedEmail)) {
       return setError("ایمیل معتبر نیست.");
     }
 
-    const phoneRegex = /^09\d{9}$/; // موبایل ایران
+    const phoneRegex = /^09\d{9}$/;
+
     if (!phoneRegex.test(trimmedPhone)) {
       return setError("شماره تماس معتبر نیست.");
     }
@@ -44,7 +46,6 @@ function Form() {
       return setError("متن پیام خیلی کوتاه است.");
     }
 
-    // ✅ orderCode اختیاری اما اگر وارد شد باید معتبر باشد
     if (trimmedOrderCode && trimmedOrderCode.length < 4) {
       return setError("کد سفارش معتبر نیست.");
     }
@@ -69,21 +70,24 @@ function Form() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || "خطا در ارسال پیام");
+        throw new Error(data?.message || "خطا در ارسال پیام");
       }
 
-      showSwal("موفق", "پیام شما با موفقیت ارسال شد", "success", "مرسی", () => {
-        null;
-      });
+      showSwal(
+        "موفق",
+        "پیام شما با موفقیت ارسال شد",
+        "success",
+        "مرسی"
+      );
 
-      // reset form
       setFullName("");
       setEmail("");
       setPhone("");
       setOrderCode("");
       setMessage("");
+      setError("");
     } catch (err) {
-      setError(err.message);
+      setError(err?.message || "مشکلی در ارسال پیام رخ داده است.");
     } finally {
       setLoading(false);
     }
@@ -92,87 +96,114 @@ function Form() {
   return (
     <div className={styles["contact-us-left"]}>
       <h2 className={styles["contact-us-left-title"]}>
-        <img src="/images/logo/lVector.png" alt="" />
-        تک‌ شاپ
+        <img src="/logo/Vector.png" alt="" />
+        تک‌شاپ
       </h2>
 
-      <span className={styles.sss}>
-        شما میتوانید سفارش خود را پیگیری کنید یا اینکه سوالی بپرسید
-      </span>
+      <p className={styles.sss}>
+        شما می‌توانید سفارش خود را پیگیری کنید یا اینکه سؤالی بپرسید.
+      </p>
 
       <form onSubmit={submitMessage}>
         <div className={styles["inpust-items"]}>
-          <label htmlFor="name">نام و نام خانوادگی</label>
+          <label htmlFor="contact-name">نام و نام خانوادگی</label>
+
           <div className={styles.input_container}>
             <img src="/svgs/user-icon.svg" alt="" />
+
             <input
-              id="name"
+              id="contact-name"
+              name="fullName"
               type="text"
+              autoComplete="name"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="نام و نام خانوادگی خود را وارد کنید"
+              required
             />
           </div>
         </div>
 
         <div className={styles["inpust-items"]}>
-          <label htmlFor="email">ایمیل</label>
+          <label htmlFor="contact-email">ایمیل</label>
+
           <div className={styles.input_container}>
             <img src="/svgs/gmail-icon.svg" alt="" />
+
             <input
-              id="email"
-              type="text"
+              id="contact-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              dir="ltr"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="ایمیل خود را وارد کنید"
+              required
             />
           </div>
         </div>
 
         <div className={styles["inpust-items"]}>
-          <label htmlFor="phone">شماره تماس</label>
+          <label htmlFor="contact-phone">شماره تماس</label>
+
           <div className={styles.input_container}>
             <img src="/svgs/phon-number.svg" alt="" />
+
             <input
-              id="phone"
-              type="text"
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel"
+              dir="ltr"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="شماره تماس خود را وارد کنید"
+              required
             />
           </div>
         </div>
 
         <div className={styles["inpust-items"]}>
-          <label htmlFor="order-number">شماره سفارش (اختیاری)</label>
+          <label htmlFor="contact-order">
+            شماره سفارش (اختیاری)
+          </label>
+
           <div className={styles.input_container}>
             <img src="/svgs/user-icon.svg" alt="" />
+
             <input
-              id="order-number"
+              id="contact-order"
+              name="orderCode"
               type="text"
               value={orderCode}
               onChange={(e) => setOrderCode(e.target.value)}
-              placeholder="شماره سفارش خود را در صورت وجود وارد کنید"
+              placeholder="شماره سفارش خود را وارد کنید"
             />
           </div>
         </div>
 
         <div className={styles["input-text"]}>
-          <label htmlFor="message">متن</label>
-          <div
-            className={`${styles.input_container} ${styles["input-textarea"]}`}
-          >
+          <label htmlFor="contact-message">متن پیام</label>
+
+          <div className={`${styles.input_container} ${styles["input-textarea"]}`}>
             <textarea
-              id="message"
+              id="contact-message"
+              name="message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="متن خود را وارد کنید .."
+              placeholder="متن پیام خود را وارد کنید..."
+              required
             />
           </div>
         </div>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        {success && <p style={{ color: "green" }}>{success}</p>}
+        {error && (
+          <p className={styles["form-error"]} role="alert">
+            {error}
+          </p>
+        )}
 
         <button
           type="submit"

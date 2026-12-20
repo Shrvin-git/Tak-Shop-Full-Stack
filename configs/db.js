@@ -8,7 +8,6 @@ if (!MONGO_URL) {
   );
 }
 
-// ایجاد یک Cache برای جلوگیری از ایجاد چندین Connection همزمان
 let cached = global.mongoose;
 
 if (!cached) {
@@ -16,15 +15,13 @@ if (!cached) {
 }
 
 async function connectToDB() {
-  // ۱. اگر قبلاً وصل شده بودیم، همان را برگردان
   if (cached.conn) {
     return cached.conn;
   }
 
-  // ۲. اگر اتصالی در جریان نیست، شروع به اتصال کن
   if (!cached.promise) {
     const opts = {
-      bufferCommands: false, // جلوگیری از بافر شدن دستورات
+      bufferCommands: false, 
     };
 
     cached.promise = mongoose.connect(MONGO_URL, opts).then((mongoose) => {
@@ -33,7 +30,6 @@ async function connectToDB() {
     });
   }
 
-  // ۳. منتظر بمان تا وعده (Promise) حل شود
   try {
     cached.conn = await cached.promise;
   } catch (e) {

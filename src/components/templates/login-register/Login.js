@@ -1,13 +1,14 @@
+
 "use client";
 
-import { useState } from "react";
-import styles from "./Login.module.css";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { showSwal } from "@/utils/helper";
-import { useRouter } from "next/navigation";
+import styles from "./Login.module.css";
 
 export default function Login({
-  onSubmit,
   onForgotPassword,
   onGoogleLogin,
   onPhoneLogin,
@@ -19,149 +20,222 @@ export default function Login({
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [shake, setShake] = useState(false);
+
   const router = useRouter();
+  const shakeTimer = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (shakeTimer.current) {
+        clearTimeout(shakeTimer.current);
+      }
+    };
+  }, []);
 
   const triggerShake = () => {
-    setShake(true);
-    setTimeout(() => setShake(false), 500);
+    setShake(false);
+
+    if (shakeTimer.current) {
+      clearTimeout(shakeTimer.current);
+    }
+
+    requestAnimationFrame(() => {
+      setShake(true);
+
+      shakeTimer.current = setTimeout(() => {
+        setShake(false);
+      }, 450);
+    });
   };
 
   const loginUser = async (e) => {
     e.preventDefault();
 
-    // اعتبارسنجی سمج در فرانت
+    if (loading) return;
+
     const trimmedEmail = email.trim().toLowerCase();
-    const trimmedPassword = password.trim();
 
-    if (!trimmedEmail || !trimmedPassword) {
-      return showSwal("خطا", "ایمیل و رمز عبور الزامی است.", "error", "باشه");
+    if (!trimmedEmail || !password) {
+      triggerShake();
+      return showSwal(
+        "خطا",
+        "ایمیل و رمز عبور الزامی است.",
+        "error",
+        "باشه"
+      );
     }
 
-    if (!trimmedEmail.includes("@") || trimmedEmail.length < 5) {
-      return showSwal("خطا", "فرمت ایمیل نامعتبر است.", "error", "باشه");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(trimmedEmail)) {
+      triggerShake();
+      return showSwal(
+        "خطا",
+        "فرمت ایمیل واردشده معتبر نیست.",
+        "error",
+        "باشه"
+      );
     }
 
-    if (trimmedPassword.length < 6) {
+    if (password.length < 6) {
+      triggerShake();
       return showSwal(
         "خطا",
         "رمز عبور باید حداقل ۶ کاراکتر باشد.",
         "error",
-        "باشه",
+        "باشه"
       );
     }
+
+    setLoading(true);
 
     try {
       const res = await fetch("/api/auth/signin", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           email: trimmedEmail,
-          password: trimmedPassword,
+          password,
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
-      // موفقیت
-      if (res.status === 200) {
+      if (res.ok) {
         setEmail("");
         setPassword("");
 
-        return showSwal("موفق", "با موفقیت وارد شدید.", "success", "باشه", () =>
-          router.push("/"),
+        return showSwal(
+          "موفق",
+          "با موفقیت وارد شدید.",
+          "success",
+          "باشه",
+          () => router.push("/")
         );
       }
 
-      // خطاهای دریافتی از بک‌اند
+      triggerShake();
+
       return showSwal(
         "خطا",
         data.message || "ورود ناموفق بود. دوباره تلاش کنید.",
         "error",
-        "باشه",
+        "باشه"
       );
-    } catch (err) {
-      console.error("LOGIN_REQUEST_ERROR:", err);
+    } catch {
+      triggerShake();
 
       return showSwal(
         "خطا",
         "مشکلی در ارتباط با سرور به وجود آمد. لطفاً دوباره تلاش کنید.",
         "error",
-        "باشه",
+        "باشه"
       );
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className={styles.wrapper}>
-      <div className={`${styles.overlay} ${shake ? styles.shake : ""}`}>
-        <div className={styles["logo-name"]}>
-          <a href="/">
-            <img src="/logo/Vector.png" alt="Tak Shop Logo" />
-            <span>تک شاپ</span>
-          </a>
-        </div>
-        <div className={styles.loginNumber}>
-          ورود <span></span>
+    <main className={styles.wrapper}>
+      <div className={styles.overlayLayer} />
+
+      <section
+        className={`${styles.loginCard} ${shake ? styles.shake : ""}`}
+      >
+        <Link href="/" className={styles.logo}>
+          <img src="/logo/Vector.png" alt="تک شاپ" />
+          <span>تک شاپ</span>
+        </Link>
+
+        <div className={styles.loginHeading}>
+          <h1>ورود به حساب کاربری</h1>
+          <p>برای ادامه، اطلاعات حساب کاربری خود را وارد کنید.</p>
         </div>
 
-        <div className={styles["login-row"]}>
-          هیچ اکانتی ندارید؟
-          <button className={styles["login-btn"]} onClick={showRegisterForm}>
-            ثبت نام کنید
+        <div className={styles.registerPrompt}>
+          <span>هیچ اکانتی ندارید؟</span>
+          <button
+            type="button"
+            onClick={showRegisterForm}
+            className={styles.registerButton}
+          >
+            ثبت‌نام کنید
           </button>
         </div>
 
-        <form onSubmit={loginUser}>
-          <div className={styles.inputWrapper}>
+        <form className={styles.loginForm} onSubmit={loginUser}>
+          <div className={styles.inputGroup}>
+            <label htmlFor="login-email">ایمیل</label>
             <input
-              type="text"
-              placeholder="ایمیل"
+              id="login-email"
+              type="email"
+              placeholder="ایمیل خود را وارد کنید"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="username"
+              inputMode="email"
+              dir="ltr"
+              required
             />
           </div>
 
-          <div className={styles.inputWrapper}>
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="رمز عبور"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-            />
+          <div className={styles.inputGroup}>
+            <label htmlFor="login-password">رمز عبور</label>
 
-            <button
-              type="button"
-              className={styles["eye"]}
-              onClick={() => setShowPassword((v) => !v)}
-            >
-              {showPassword ? <FaEyeSlash /> : <FaEye />}
-            </button>
+            <div className={styles.passwordWrapper}>
+              <input
+                id="login-password"
+                type={showPassword ? "text" : "password"}
+                placeholder="رمز عبور خود را وارد کنید"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                dir="ltr"
+                required
+              />
+
+              <button
+                type="button"
+                className={styles.passwordToggle}
+                onClick={() => setShowPassword((value) => !value)}
+                aria-label={
+                  showPassword ? "مخفی کردن رمز عبور" : "نمایش رمز عبور"
+                }
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
+            </div>
           </div>
 
-          <button type="submit" className={styles.signInBtn} disabled={loading}>
-            {loading ? "در حال ورود..." : "ورود"}
-          </button>
-
-          <div className={styles.actions}>
+          <div className={styles.formOptions}>
             <label className={styles.remember}>
               <input
                 type="checkbox"
                 checked={remember}
-                onChange={() => setRemember(!remember)}
+                onChange={(e) => setRemember(e.target.checked)}
               />
-              مرا به خاطر بسپار
+              <span>مرا به خاطر بسپار</span>
             </label>
 
             <button
               type="button"
-              className={styles.forgot}
+              className={styles.forgotButton}
               onClick={onForgotPassword}
             >
               فراموشی رمز عبور
             </button>
           </div>
+
+          <button
+            type="submit"
+            className={styles.submitButton}
+            disabled={loading}
+          >
+            {loading ? "در حال ورود..." : "ورود به حساب"}
+          </button>
 
           <div className={styles.divider}>
             <span />
@@ -169,17 +243,25 @@ export default function Login({
             <span />
           </div>
 
-          <div className={styles.socials}>
-            <button type="button" onClick={onGoogleLogin}>
+          <div className={styles.socialButtons}>
+            <button
+              type="button"
+              onClick={onGoogleLogin}
+              disabled={loading}
+            >
               گوگل
             </button>
 
-            <button type="button" onClick={onPhoneLogin}>
+            <button
+              type="button"
+              onClick={onPhoneLogin}
+              disabled={loading}
+            >
               تلفن
             </button>
           </div>
         </form>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

@@ -6,8 +6,8 @@ import styles from "./EmptyCart.module.css";
 
 export default function EmptyCart() {
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.iconBox}>
+    <section className={styles.wrapper}>
+      <div className={styles.iconBox} aria-hidden="true">
         <HiOutlineShoppingCart />
       </div>
 
@@ -21,6 +21,6 @@ export default function EmptyCart() {
       <Link href="/" className={styles.btn}>
         مشاهده محصولات
       </Link>
-    </div>
+    </section>
   );
 }

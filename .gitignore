@@ -1,7 +1,14 @@
 node_modules/
 .next/
+out/
+.vercel/
 .env
 .env.*
-.vercel/
-*.rar
-*.zip
+!.env.example
+*.local
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+coverage/

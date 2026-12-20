@@ -1,21 +1,130 @@
-.popular-products-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  row-gap: 2rem;
+
+.wishlist-page {
+  width: 100%;
+  min-width: 0;
 }
 
-.empty {
+.wishlist-content {
+  width: 100%;
+  min-width: 0;
+  margin-top: 2.4rem;
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+.wishlist-state,
+.wishlist-empty {
+  min-height: 24rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--380F0F);
-  color: #ff0000;
-  margin: auto;
-  padding: 2rem;
-  border-radius: 1rem;
-  border: 2px solid #ff0000;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 3.2rem 2.4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.6rem;
+  background-color: var(--bg-color-dashboard);
+  color: var(--txt-color2);
+  text-align: center;
 }
 
-.empty span {
+.wishlist-state {
+  flex-direction: row;
+  font-size: 1.4rem;
+}
+
+.loading-spinner {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--main-color);
+  border-radius: 50%;
+  animation: wishlist-spin 700ms linear infinite;
+}
+
+.empty-icon {
+  width: 6rem;
+  height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.8rem;
+  background-color: var(--bg-color-violet);
+  color: var(--main-color);
+}
+
+.empty-icon svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.wishlist-empty h3 {
+  margin: 0;
+  color: var(--txt-color3);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.wishlist-empty p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--txt-color2);
+  font-size: 1.3rem;
+  line-height: 2.4rem;
+}
+
+@keyframes wishlist-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1200px) {
+  .wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .wishlist-content {
+    margin-top: 1.6rem;
+  }
+
+  .wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .wishlist-state,
+  .wishlist-empty {
+    min-height: 20rem;
+    padding: 2.4rem 1.6rem;
+    border-radius: 1.2rem;
+  }
+
+  .wishlist-empty h3 {
+    font-size: 1.4rem;
+  }
+
+  .wishlist-empty p {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .wishlist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
 }

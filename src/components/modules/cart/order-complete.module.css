@@ -1,131 +1,176 @@
 .wrapper {
   display: grid;
-  gap: 32px;
-  padding: 32px 20px;
+  gap: 2.4rem;
+  width: 100%;
+  min-width: 0;
+  margin-top: 2.8rem;
+  padding: 2rem 0;
   background: var(--bg-body-color);
 }
-
-/* پیام موفقیت */
 .successBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.8rem 2rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.4rem;
+  background: var(--ECFFEA);
   text-align: center;
-  /* استفاده از رنگ موفقیت موجود در متغیرها */
-  background: linear-gradient(135deg, var(--ECFFEA), var(--bg-body-color));
-  padding: 28px;
-  border-radius: 20px;
-  box-shadow: 0 10px 20px var(--admin-shadow);
-  animation: fadeIn 0.5s ease;
 }
-
 .successIcon {
-  font-size: 50px;
+  margin-bottom: 1rem;
   color: var(--comment-like);
-  margin-bottom: 10px;
+  font-size: 4.6rem;
 }
-
-/* گرید دو ستونه */
+.successBox h2 {
+  margin: 0 0 0.8rem;
+  color: var(--txt-color3);
+  font-size: 2rem;
+  font-weight: 800;
+}
+.successBox p {
+  margin: 0;
+  color: var(--txt-color2);
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
 .grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2rem;
 }
-
-.leftCol,
-.rightCol {
+.column {
   display: grid;
-  gap: 22px;
+  align-content: start;
+  gap: 1.8rem;
+  min-width: 0;
 }
-
-/* کارت */
 .card {
-  padding: 22px;
-  border-radius: 16px;
-  /* استفاده از رنگ بدنه و مرزهای تعریف شده */
-  background: var(--bg-body-color);
-  backdrop-filter: blur(9px);
+  min-width: 0;
+  padding: 2rem;
   border: 1px solid var(--border-color-dashboard);
-  box-shadow: 0 6px 14px var(--admin-shadow);
-  animation: slideUp 0.5s ease;
+  border-radius: 1.2rem;
+  background: var(--bg-color-dashboard);
 }
-
 .cardHeader {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  font-size: 16px;
-  color: var(--txt-black);
-}
-
-.cardHeader svg {
-  font-size: 22px;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
   color: var(--main-color);
 }
-
+.cardHeader svg {
+  flex: 0 0 auto;
+  font-size: 2rem;
+}
+.cardHeader h3 {
+  margin: 0;
+  color: var(--txt-color3);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
 .row {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 10px;
-  color: var(--txt);
-}
-
-.addressBox p {
-  margin-top: 6px;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
   color: var(--txt-color2);
-  line-height: 1.7;
+  font-size: 1.3rem;
+  line-height: 1.8;
 }
-
+.row strong {
+  max-width: 65%;
+  color: var(--txt-color3);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.orderItems {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1.2rem 0;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--border-color-dashboard);
+  border-bottom: 1px solid var(--border-color-dashboard);
+}
+.orderItems .row {
+  margin: 0;
+}
+.finalPrice {
+  color: var(--main-color) !important;
+}
 .successText {
-  color: var(--comment-like);
+  color: var(--comment-like) !important;
 }
-
-/* دکمه */
+.pendingText {
+  color: var(--processing) !important;
+}
+.orderCode {
+  font-size: 1.1rem;
+}
+.addressBox {
+  margin: 1.4rem 0;
+  color: var(--txt-color2);
+  font-size: 1.3rem;
+}
+.addressBox p {
+  margin: 0.6rem 0 0;
+  color: var(--txt-color3);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
 .actions {
-  text-align: center;
+  display: flex;
+  justify-content: center;
 }
-
-.backBtn {
-  font-family: var(--primary-font);
-  background: var(--main-color);
-  color: var(--txt-color);
-  padding: 12px 30px;
-  border-radius: 14px;
-  font-size: 17px;
-  border: none;
-  cursor: pointer;
-  transition: 0.2s;
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.6rem;
+  padding: 1rem 2.8rem;
+  border-radius: 0.9rem;
+  background: var(--button-color);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease-out;
 }
-
-.backBtn:hover {
-  /* استفاده از بنفش تیره‌تر موجود در متغیرها برای هوور */
-  background: var(--s5D1689);
-  box-shadow: 0 8px 18px var(--admin-shadow);
+.backButton:hover {
+  background: var(--timer-color);
 }
-
-/* ریسپانسیو */
-@media (max-width: 900px) {
+.backButton:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 3px;
+}
+@media (max-width: 992px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+@media (max-width: 576px) {
+  .wrapper {
+    gap: 1.6rem;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .successBox {
+    padding: 2.2rem 1.6rem;
+  }
+  .successBox h2 {
+    font-size: 1.7rem;
+  }
+  .card {
+    padding: 1.6rem;
+  }
+  .row {
+    font-size: 1.2rem;
+  }
+  .backButton {
+    width: 100%;
   }
 }
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  .backButton {
+    transition: none;
   }
 }

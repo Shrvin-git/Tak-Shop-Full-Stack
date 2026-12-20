@@ -1,162 +1,335 @@
-/* ========== Layout ========== */
+
 .admin-page {
+  min-width: 0;
+  min-height: 100vh;
   margin-right: 260px;
   margin-top: 110px;
-  min-height: 100vh;
 }
 
 .admin-page__content {
-  /* padding: 20px; */
-  position: relative;
-}
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  min-width: 0;
 }
 
-/* تیتر صفحه */
+.article-create {
+  min-width: 0;
+  padding: 2.4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.6rem;
+  background-color: var(--bg-color-dashboard);
+  box-shadow: 0 0.8rem 2.4rem var(--box-shadow);
+}
+
+.article-heading {
+  margin-bottom: 3.2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color-dashboard);
+}
+
 .title {
-  color: var(--txt-color3);
-  font-size: 1.8rem;
-  font-weight: 850;
-  margin-bottom: 40px;
   display: flex;
   align-items: center;
-  gap: 15px;
-  letter-spacing: -0.5px;
+  gap: 1.2rem;
+  margin: 0 0 0.8rem;
+  color: var(--txt-color);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.8;
 }
 
 .title::before {
   content: "";
-  width: 8px;
-  height: 35px;
-  background: linear-gradient(to bottom, var(--main-color), #8e44ad);
-  border-radius: 50px;
-  display: inline-block;
+  width: 0.4rem;
+  height: 2.8rem;
+  flex-shrink: 0;
+  border-radius: 1rem;
+  background-color: var(--main-color);
 }
 
-/* گروه‌بندی فرم */
+.article-subtitle {
+  margin: 0;
+  color: var(--txt-color2);
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
+
+.article-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  min-width: 0;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+  padding: 2.4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.2rem;
+  background-color: var(--bg-color-dashboard);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.section-title {
+  margin: 0;
+  color: var(--txt-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.section-description {
+  margin: 0.6rem 0 0;
+  color: var(--txt-color2);
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
 .formGroup {
-  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
 }
 
 .label {
   display: block;
-  margin-bottom: 14px;
-  font-weight: 700;
-  color: var(--txt-color2); /* رنگ ملایم‌تر برای لیبل */
-  padding-right: 5px;
+  color: var(--txt-color3);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.8;
 }
 
-/* استایل مدرن اینپوت */
 .input {
   width: 100%;
-  padding: 16px 20px;
-  border: 2px solid var(--border-color);
-  border-radius: 16px;
-  background-color: var(--input-form);
-  color: var(--txt-color3);
-  font-size: 1.6rem;
-  font-family: inherit;
-  transition: all 0.3s ease;
+  min-width: 0;
+  min-height: 4.8rem;
+  padding: 1.2rem 1.6rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 0.8rem;
   outline: none;
+  background-color: var(--input-form);
+  color: var(--txt-color);
+  font-family: var(--primary-font);
+  font-size: 1.3rem;
+  line-height: 1.8;
+  transition:
+    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input::placeholder {
+  color: var(--txt-color2);
+  opacity: 0.75;
 }
 
 .input:focus {
   border-color: var(--main-color);
-  background-color: #fff;
-  box-shadow: 0 8px 20px var(--bg-color-violet);
-  transform: translateY(-2px);
+  background-color: var(--bg-color-dashboard);
+  box-shadow: 0 0 0 0.3rem var(--e3ffffbd);
 }
 
-.input::placeholder {
-  color: #999;
-  font-size: 1.2rem;
-}
-
-/* کانتینر ادیتور */
 .editorContainer {
-  background-color: #fff;
-  border: 2px solid var(--border-color);
-  border-radius: 20px;
-  padding: 20px; /* فضای داخلی برای راحتی تایپ */
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 45rem;
+  padding: 1.6rem;
   overflow: hidden;
-  direction: rtl; /* برای نوشتن فارسی مقاله بهتر است RTL باشد */
-  min-height: 450px;
-  transition: all 0.3s ease;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1rem;
+  background-color: var(--bg-color-dashboard);
+  direction: rtl;
+  transition:
+    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .editorContainer:focus-within {
   border-color: var(--main-color);
-  box-shadow: 0 10px 25px var(--bg-color-violet);
+  box-shadow: 0 0 0 0.3rem var(--e3ffffbd);
 }
 
-/* بخش دکمه */
-.buttonContainer {
-  margin-top: 50px;
+.editorContainer :global(*) {
+  max-width: 100%;
+}
+
+.editor-loading {
   display: flex;
-  justify-content: flex-end;
-  border-top: 1px solid var(--border-color);
-  padding-top: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  min-height: 42rem;
+  color: var(--txt-color2);
+  font-size: 1.3rem;
+}
+
+.loading-spinner {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border: 2px solid var(--border-color-dashboard);
+  border-top-color: var(--main-color);
+  border-radius: 50%;
+  animation: article-spinner 800ms linear infinite;
+}
+
+@keyframes article-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--border-color-dashboard);
 }
 
 .saveButton {
-  background: linear-gradient(135deg, var(--main-color), #6c5ce7);
-  color: #fff;
-  padding: 16px 60px;
-  border-radius: 18px;
-  font-weight: 800;
-  font-size: 1.1rem;
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20rem;
+  min-height: 5rem;
+  padding: 1.2rem 2.4rem;
+  border: 1px solid var(--button-color);
+  border-radius: 0.8rem;
+  background-color: var(--button-color);
+  color: var(--bg-Body);
+  font-family: var(--primary-font);
+  font-size: 1.4rem;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition:
+    background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.saveButton:hover {
-  transform: scale(1.05);
-  box-shadow: 0 15px 30px rgba(108, 92, 231, 0.4);
-  filter: brightness(1.1);
+.saveButton:hover:not(:disabled) {
+  border-color: var(--s5D1689);
+  background-color: var(--s5D1689);
 }
 
-.saveButton:active {
-  transform: scale(0.98);
+.saveButton:active:not(:disabled) {
+  opacity: 0.85;
 }
 
-/* شخصی‌سازی اسکرول‌بار داخل ادیتور (اختیاری) */
-.editorContainer::-webkit-scrollbar {
-  width: 8px;
+.saveButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.editorContainer::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 10px;
+.saveButton:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 0.4rem;
 }
 
-/* ریسپانسیو برای مانیتورهای کوچک‌تر */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .admin-page {
     margin-right: 0;
-    padding: 15px;
-    margin-top: 90px;
+  }
+}
+
+@media (max-width: 992px) {
+  .admin-page {
+    margin-top: 1rem;
   }
 
-  .admin-page__content {
-    padding: 25px;
+  .article-create {
+    padding: 2rem;
+  }
+
+  .form-section {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .article-create {
+    padding: 1.6rem;
+    border-radius: 1.2rem;
+  }
+
+  .article-heading {
+    margin-bottom: 2.4rem;
+  }
+
+  .article-form {
+    gap: 1.6rem;
+  }
+
+  .form-section {
+    gap: 1.6rem;
+    padding: 1.6rem;
+  }
+
+  .editorContainer {
+    min-height: 38rem;
+    padding: 1.2rem;
+  }
+
+  .buttonContainer {
+    padding-top: 1.6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .article-create {
+    padding: 1.2rem;
+  }
+
+  .article-heading {
+    margin-bottom: 2rem;
+    padding-bottom: 1.6rem;
   }
 
   .title {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
+  }
+
+  .article-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .form-section {
+    padding: 1.2rem;
+    border-radius: 1rem;
+  }
+
+  .editorContainer {
+    min-height: 32rem;
+    padding: 0.8rem;
+  }
+
+  .buttonContainer {
+    width: 100%;
   }
 
   .saveButton {
-    width: 100%; /* دکمه تمام عرض در موبایل */
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .editorContainer,
+  .saveButton {
+    transition: none;
+  }
+
+  .loading-spinner {
+    animation: none;
   }
 }

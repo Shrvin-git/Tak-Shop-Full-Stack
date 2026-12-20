@@ -2,16 +2,16 @@ import mongoose from "mongoose";
 
 const attributeSchema = new mongoose.Schema(
   {
-    name: String, // cpu
-    value: String, // intel i7
+    name: String, 
+    value: String, 
   },
   { _id: false },
 );
 
 const variantSchema = new mongoose.Schema(
   {
-    name: String, // color / size
-    value: String, // red / xl
+    name: String, 
+    value: String, 
     price: Number,
     stock: Number,
     sku: String,

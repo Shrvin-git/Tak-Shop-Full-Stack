@@ -5,16 +5,28 @@ import UserPanelHeader from "@/components/modules/user-panel/UserPanelHeader";
 import styles from "@/styles/p-user/Comment.module.css";
 import { useEffect, useState } from "react";
 
-function page() {
-  const [user, setUser] = useState([]);
+function Page() {
+  const [user, setUser] = useState(null);
   const [userComments, setUserComments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const userAuth = async () => {
-      const res = await fetch("/api/auth/me");
-      const data = await res.json();
+      try {
+        const res = await fetch("/api/auth/me");
 
-      setUser(data.user);
+        if (!res.ok) {
+          throw new Error("خطا در دریافت اطلاعات کاربر");
+        }
+
+        const data = await res.json();
+        setUser(data.user || null);
+      } catch (error) {
+        console.error(error);
+        setError(true);
+        setLoading(false);
+      }
     };
 
     userAuth();
@@ -24,44 +36,75 @@ function page() {
     if (!user?._id) return;
 
     const loadUserComments = async () => {
-      const res = await fetch(`/api/comment/${user._id}`);
-      const data = await res.json();
-      setUserComments(data.comments || []);
+      setLoading(true);
+      setError(false);
+
+      try {
+        const res = await fetch(`/api/comment/${user._id}`);
+
+        if (!res.ok) {
+          throw new Error("خطا در دریافت کامنت‌ها");
+        }
+
+        const data = await res.json();
+        setUserComments(data.comments || []);
+      } catch (error) {
+        console.error(error);
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
     };
 
     loadUserComments();
   }, [user?._id]);
 
   return (
-    <div
-      id={styles["comments"]}
-      className={
-        styles["user-comments"] +
-        " " +
-        styles["user-panel"] +
-        " " +
-        styles["user-panel--active"]
-      }
-      style={{ display: "block" }}
-    >
+    <section className={styles["comments-page"]}>
       <UserPanelHeader
-        title={"کامنت های شما"}
-        desc={"در این بخش میتونید کامنت های خودتون رو مشاهده کنید"}
+        title="کامنت‌های شما"
+        desc="در این بخش می‌توانید نظراتی که برای محصولات ثبت کرده‌اید را مشاهده کنید."
       />
 
-      <div className={styles["user-comments-wrapper"]}>
-        {userComments.length <= 0 ? (
-          <div class="WishlistProduct-module__NZpkyG__popular-products-wrapper">
-            <div class="WishlistProduct-module__NZpkyG__empty">
-              <span>هنوز هیچ کامنتی ثبت نکرده اید</span>
+      <div className={styles["comments-content"]}>
+        {loading ? (
+          <div className={styles["comments-state"]}>
+            <span className={styles["loading-spinner"]} />
+            <span>در حال دریافت کامنت‌ها...</span>
+          </div>
+        ) : error ? (
+          <div className={styles["comments-state"]}>
+            <div className={styles["state-icon"]}>
+              
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 8v4m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
+            <h3>دریافت اطلاعات با مشکل مواجه شد</h3>
+            <p>لطفاً صفحه را مجدداً بارگذاری کنید.</p>
+          </div>
+        ) : userComments.length > 0 ? (
+          <div className={styles["comments-list"]}>
+            <CommentCard comments={userComments} user={user} />
           </div>
         ) : (
-          <CommentCard comments={userComments} user={user} />
+          <div className={styles["comments-empty"]}>
+            <h3>هنوز نظری ثبت نکرده‌اید</h3>
+            <p>
+              نظرات شما درباره محصولات خریداری‌شده در این قسمت نمایش داده
+              می‌شوند.
+            </p>
+          </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }
 
-export default page;
+export default Page;

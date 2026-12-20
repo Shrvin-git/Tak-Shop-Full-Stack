@@ -1,298 +1,370 @@
-.contact-us-left {
-  width: 72%;
-  background-color: var(--txt-color);
-  border-radius: 2.5rem;
-  padding: 3.6rem;
-  color: var(--txt-color);
-  color: #2a2a2a;
-}
 
-.contact-us-left form {
+.contact-us-left {
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: 1.5rem;
-  justify-content: space-between;
+  min-width: 0;
+  background-color: var(--bg-Body);
+  border: 1px solid var(--border-color);
+  border-radius: 2.4rem;
+  padding: 3.2rem;
+  color: var(--txt-color3);
+  box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.08);
 }
 
 .contact-us-left-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #831fc1;
-  font-size: 3.2rem;
+  gap: 0.8rem;
+  margin: 0;
+  color: var(--main-color);
+  font-size: 3rem;
   font-weight: 700;
-  gap: 0.6rem;
-  margin-bottom: 0.6rem;
+  line-height: 1.5;
+}
+
+.contact-us-left-title img {
+  width: 3.2rem;
+  height: 3.2rem;
+  object-fit: contain;
 }
 
 .sss {
   display: block;
-  margin: 2rem 0;
+  margin: 1.6rem 0 2.4rem;
+  color: var(--txt-color2);
+  font-size: 1.4rem;
+  line-height: 2;
+  text-align: center;
+}
+
+.contact-us-left form {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 2rem;
 }
 
 .inpust-items {
-  width: 48%;
   display: flex;
   flex-direction: column;
-  row-gap: 1rem;
+  min-width: 0;
+  gap: 0.8rem;
 }
 
-.inpust-items input::placeholder {
-  color: #737373;
-  font-family: yekan;
-  font-size: 12px;
+.inpust-items label,
+.input-text label {
+  color: var(--txt-color3);
+  font-size: 1.4rem;
+  font-weight: 600;
 }
-.input_container input::placeholder {
-font-family: yekan;
-}
-
 
 .input_container {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  border: 0.5px solid #9f9f9f;
-  padding: 16px;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 5.2rem;
+  padding: 1.2rem 1.4rem;
+  background-color: var(--input-form);
+  border: 1px solid var(--border-color);
   border-radius: 0.8rem;
-  box-shadow: 0px 0px 4px 0px #0000001a;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.04);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.input_container:focus-within {
+  border-color: var(--main-color);
+  box-shadow: 0 0 0 0.3rem rgba(131, 31, 193, 0.1);
+}
+
+.input_container img {
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  object-fit: contain;
+  opacity: 0.75;
 }
 
 .input_container input {
   width: 100%;
-  height: auto;
-  font-size: 1.8rem;
+  min-width: 0;
+  height: 2.6rem;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--txt-color3);
+  font-family: var(--primary-font), sans-serif;
+  font-size: 1.5rem;
+}
+
+.input_container input::placeholder,
+.input-text textarea::placeholder {
+  color: var(--txt-color2);
+  font-family: var(--primary-font), sans-serif;
+  font-size: 1.2rem;
+  opacity: 1;
 }
 
 .input-text {
-  width: 100%;
-}
-
-.input-text textarea {
-  border: none;
-  border: 0.5px solid #9f9f9f;
-  border-radius: 0.8rem;
-  width: 100%;
-  /* یا هر مقدار ثابت مثل 400px */
-  resize: vertical;
-  /* فقط اجازه تغییر ارتفاع بده */
-  min-height: 120px;
-  /* حداقل ارتفاع دلخواه */
-  max-height: 400px;
-  /* (اختیاری) حداکثر ارتفاع برای محدودسازی */
-  padding: 16px;
-}
-
-.input-text textarea::placeholder {
-  color: #737373;
-  font-family: yekan;
-  font-size: 12px;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.8rem;
 }
 
 .input-textarea {
+  align-items: stretch;
   padding: 0;
+  box-shadow: none;
   border: none;
+  background: transparent;
+}
+
+.input-textarea:focus-within {
+  box-shadow: none;
+}
+
+.input-text textarea {
+  width: 100%;
+  min-height: 13rem;
+  max-height: 40rem;
+  padding: 1.4rem;
+  resize: vertical;
+  border: 1px solid var(--border-color);
+  border-radius: 0.8rem;
+  outline: none;
+  background-color: var(--input-form);
+  color: var(--txt-color3);
+  font-family: var(--primary-font), sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.9;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.input-text textarea:focus {
+  border-color: var(--main-color);
+  box-shadow: 0 0 0 0.3rem rgba(131, 31, 193, 0.1);
+}
+
+.form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border-radius: 0.8rem;
+  background-color: var(--380F0F);
+  color: var(--comment-dis);
+  font-size: 1.3rem;
+  line-height: 1.8;
 }
 
 .send-message {
+  grid-column: 1 / -1;
   width: 100%;
-  background-color: #831fc1;
-  border-radius: 0.8rem;
+  min-height: 5rem;
+  margin-top: 0.4rem;
+  padding: 1rem 1.6rem;
   border: none;
-  color: var(--txt-color);
-  font-family: yekan;
-  padding: 0.8rem;
-  font-size: 18px;
-  margin-top: 2.5rem;
-  transition: all 0.3s ease;
+  border-radius: 0.8rem;
+  background-color: var(--button-color);
+  color: white;
+  font-family: var(--primary-font), sans-serif;
+  font-size: 1.7rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 
-.send-message:hover {
-  box-shadow: 0 0 1rem var(--box-shadow);
+.send-message:hover:not(:disabled) {
+  background-color: var(--timer-color);
+  box-shadow: 0 0.4rem 1.2rem rgba(131, 31, 193, 0.2);
 }
 
-/* ? Media Queries ================================================================ */
-/* =========================================================================================== */
-@media screen and (max-width: 1400px) {
-
+.send-message:focus-visible {
+  outline: 0.3rem solid var(--levelC698E2);
+  outline-offset: 0.3rem;
 }
 
-/* =========================================================================================== */
+.send-message:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 @media screen and (max-width: 1200px) {
-
-  .contact-us-left{
-      width:68%;
-      padding:3rem;
+  .contact-us-left {
+    padding: 2.8rem;
   }
 
-  .contact-us-left-title{
-      font-size:2.8rem;
+  .contact-us-left-title {
+    font-size: 2.8rem;
   }
 
-  .sss{
-      font-size:14px;
-  }
-
-  .input_container{
-      padding:14px;
-  }
-
-  .input_container input{
-      font-size:16px;
+  .contact-us-left form {
+    column-gap: 1.6rem;
+    row-gap: 1.8rem;
   }
 }
 
-/* =========================================================================================== */
 @media screen and (max-width: 992px) {
-
-  .contact-us-left{
-      width:100%;
+  .contact-us-left {
+    padding: 3rem;
   }
 
-  .contact-us-left{
-      padding:2.8rem;
+  .contact-us-left form {
+    column-gap: 2rem;
   }
-
 }
 
-/* =========================================================================================== */
-@media screen and (max-width:768px){
-
-  .contact-us-left{
-      padding:2.2rem;
-      border-radius:2rem;
+@media screen and (max-width: 768px) {
+  .contact-us-left {
+    padding: 2.4rem;
+    border-radius: 2rem;
   }
 
-  .contact-us-left-title{
-      font-size:2.4rem;
+  .contact-us-left-title {
+    font-size: 2.6rem;
   }
 
-  .contact-us-left form{
-      flex-direction:column;
-      gap:1.3rem;
+  .contact-us-left-title img {
+    width: 2.8rem;
+    height: 2.8rem;
   }
 
-  .inpust-items{
-      width:100%;
+  .sss {
+    margin: 1.2rem 0 2rem;
+    font-size: 1.3rem;
   }
 
-  .input_container{
-      padding:13px;
+  .contact-us-left form {
+    column-gap: 1.4rem;
+    row-gap: 1.6rem;
   }
 
-  .input_container input{
-      font-size:15px;
+  .input_container {
+    min-height: 4.8rem;
+    padding: 1rem 1.2rem;
   }
 
-  .send-message{
-      margin-top:1rem;
-      font-size:16px;
+  .input_container input {
+    font-size: 1.4rem;
   }
 
+  .send-message {
+    min-height: 4.8rem;
+    font-size: 1.6rem;
+  }
 }
 
-/* =========================================================================================== */
-@media screen and (max-width:576px){
-
-  .contact-us-left{
-      padding:1.8rem;
-      border-radius:1.5rem;
+@media screen and (max-width: 576px) {
+  .contact-us-left {
+    padding: 2rem;
+    border-radius: 1.6rem;
   }
 
-  .contact-us-left-title{
-      font-size:2rem;
+  .contact-us-left-title {
+    font-size: 2.3rem;
   }
 
-  .contact-us-left-title img{
-      width:32px;
+  .contact-us-left-title img {
+    width: 2.6rem;
+    height: 2.6rem;
   }
 
-  .sss{
-      font-size:13px;
-      margin:1.5rem 0;
-      text-align:center;
+  .sss {
+    margin: 1.2rem 0 2rem;
+    font-size: 1.2rem;
+    line-height: 2;
+  }
+
+  .contact-us-left form {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.6rem;
+  }
+
+  .inpust-items,
+  .input-text,
+  .form-error,
+  .send-message {
+    grid-column: 1 / -1;
   }
 
   .inpust-items label,
-  .input-text label{
-      font-size:13px;
+  .input-text label {
+    font-size: 1.3rem;
   }
 
-  .input_container{
-      padding:12px;
+  .input_container {
+    min-height: 4.6rem;
+    padding: 1rem;
+    gap: 0.8rem;
   }
 
-  .input_container img{
-      width:18px;
+  .input_container img {
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-basis: 1.8rem;
   }
 
-  .input_container input{
-      font-size:14px;
-  }
-
-  .input-text textarea{
-      min-height:110px;
-      font-size:14px;
-  }
-
-  .send-message{
-      font-size:15px;
-      padding:12px;
-  }
-
-}
-
-/* =========================================================================================== */
-@media screen and (max-width:450px){
-
-  .contact-us-left{
-      padding:1.4rem;
-  }
-
-  .contact-us-left-title{
-      font-size:1.8rem;
-  }
-
-  .contact-us-left-title img{
-      width:28px;
-  }
-
-  .sss{
-      font-size:12px;
-  }
-
-  .inpust-items{
-      row-gap:.7rem;
-  }
-
-  .input_container{
-      padding:10px;
-      gap:.5rem;
-  }
-
-  .input_container img{
-      width:16px;
-  }
-
-  .input_container input{
-      font-size:13px;
+  .input_container input {
+    font-size: 1.3rem;
   }
 
   .input_container input::placeholder,
-  .input-text textarea::placeholder{
-      font-size:11px;
+  .input-text textarea::placeholder {
+    font-size: 1.1rem;
   }
 
-  .input-text textarea{
-      min-height:100px;
-      padding:12px;
-      font-size:13px;
+  .input-text textarea {
+    min-height: 11rem;
+    padding: 1.2rem;
+    font-size: 1.3rem;
   }
 
-  .send-message{
-      font-size:14px;
-      padding:11px;
+  .send-message {
+    min-height: 4.6rem;
+    font-size: 1.5rem;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .contact-us-left {
+    padding: 1.6rem;
+    border-radius: 1.4rem;
   }
 
+  .contact-us-left-title {
+    font-size: 2.1rem;
+  }
+
+  .contact-us-left-title img {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .sss {
+    font-size: 1.15rem;
+  }
+
+  .input_container {
+    padding: 0.9rem;
+  }
+
+  .input_container input {
+    font-size: 1.2rem;
+  }
+
+  .input-text textarea {
+    min-height: 10rem;
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input_container,
+  .input-text textarea,
+  .send-message {
+    transition: none;
+  }
 }

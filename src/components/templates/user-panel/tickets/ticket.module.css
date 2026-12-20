@@ -1,383 +1,393 @@
 .tickets-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
   width: 100%;
+  min-width: 0;
 }
 
 .tickets-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  margin-bottom: 32px;
-  padding-bottom: 18px;
-
+  gap: 1.6rem;
+  padding-bottom: 1.6rem;
   border-bottom: 1px solid var(--border-color-dashboard);
 }
 
-.tickets-header h2 {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--txt-color3);
-
-  margin-bottom: 4px;
+.tickets-heading {
+  min-width: 0;
 }
 
-.tickets-header p {
-  font-size: 14px;
+.tickets-heading h2 {
+  margin: 0;
+  color: var(--txt-color3);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.tickets-heading p {
+  margin: 0.4rem 0 0;
   color: var(--txt-color2);
+  font-size: 1.2rem;
+  line-height: 1.8;
 }
 
 .new-ticket-btn {
-  border: none;
-  cursor: pointer;
-
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-
-  color: var(--txt-color);
-
-  padding: 14px 20px;
-
-  border-radius: 14px;
-
-  background: linear-gradient(135deg, var(--main-color), var(--user-grad-2));
-
-  box-shadow: 0 10px 25px rgba(131, 31, 193, 0.18);
-
-  transition: all 0.25s ease;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 0.8rem;
+  min-height: 4rem;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  background-color: var(--button-color);
+  color: #fff;
+  font-family: var(--primary-font);
+  font-size: 1.2rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
 }
 
 .new-ticket-btn:hover {
-  transform: translateY(-3px);
-
-  box-shadow: 0 16px 35px rgba(131, 31, 193, 0.25);
+  background-color: var(--timer-color);
 }
 
-.new-ticket-btn:active {
-  transform: scale(0.96);
+.new-ticket-btn svg {
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
 .tickets-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 1.2rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .ticket-card {
-  background: var(--bg-body-color);
-
-  border: 1px solid var(--border-color-dashboard);
-
-  border-radius: 22px;
-
-  padding: 22px;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  transition: all 0.25s ease;
-
-  position: relative;
-
-  overflow: hidden;
-}
-
-.ticket-card::before {
-  content: "";
-
-  position: absolute;
-
-  right: 0;
-  top: 0;
-
-  width: 5px;
-  height: 100%;
-
-  background: linear-gradient(to bottom, var(--main-color), var(--user-grad-2));
+  gap: 2rem;
+  width: 100%;
+  min-width: 0;
+  padding: 1.6rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.2rem;
+  background-color: var(--bg-color-dashboard);
+  transition: border-color 150ms ease-out;
 }
 
 .ticket-card:hover {
-  transform: translateY(-4px);
-
   border-color: var(--levelC698E2);
+}
 
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+.ticket-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticket-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-width: 0;
+  margin-bottom: 1.6rem;
 }
 
 .ticket-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 1rem;
+  min-width: 0;
+}
 
-  margin-bottom: 14px;
+.ticket-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 1rem;
+  background-color: var(--e3ffffbd);
+  color: var(--main-color);
+}
+
+.ticket-icon svg {
+  width: 1.8rem;
+  height: 1.8rem;
 }
 
 .ticket-title h3 {
-  font-size: 17px;
-  font-weight: 700;
-
+  overflow: hidden;
+  margin: 0;
   color: var(--txt-color3);
-}
-
-.ticket-title span {
-  font-size: 13px;
-  color: var(--txt-color2);
-}
-
-.ticket-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  flex-wrap: wrap;
-}
-
-.ticket-meta span {
-  font-size: 12px;
-
-  padding: 8px 14px;
-
-  border-radius: 999px;
-
-  background: var(--FBFBFB);
-
-  border: 1px solid var(--border-profile);
-
-  color: var(--txt);
-}
-
-.status.open {
-  background: var(--FFF2D5);
-
-  color: #b67800;
-
-  border: none;
-
+  font-size: 1.4rem;
   font-weight: 700;
-}
-
-.status.closed {
-  background: var(--380F0F);
-
-  color: var(--unpaid);
-
-  border: none;
-
-  font-weight: 700;
-}
-
-.status.answered {
-  background: var(--ECFFEA);
-
-  color: var(--comment-like);
-
-  border: none;
-
-  font-weight: 700;
-}
-
-.ticket-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ticket-actions button {
-  width: 46px;
-  height: 46px;
-
-  border-radius: 14px;
-
-  border: 1px solid var(--border-profile);
-
-  background: var(--FBFBFB);
-
-  color: var(--txt);
-
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  transition: all 0.25s ease;
-}
-
-.ticket-actions button:hover {
-  transform: translateY(-2px);
-
-  background: var(--slider-btn);
-
-  color: var(--main-color);
-
-  border-color: var(--levelC698E2);
-}
-
-.ticket-actions .danger {
-  background: rgba(255, 79, 109, 0.08);
-
-  color: var(--unpaid);
-
-  border: 1px solid rgba(255, 79, 109, 0.15);
-}
-
-.ticket-actions .danger:hover {
-  background: rgba(255, 79, 109, 0.15);
-
-  color: var(--unpaid);
-}
-
-/* ===== Added for new JSX structure (minimal changes) ===== */
-
-.ticket-content {
-  flex: 1;
-  padding-right: 10px; /* چون نوار رنگی ::before سمت راست کارت هست */
-}
-
-/* top row: title (right) + details button (left) */
-.ticket-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-
-  margin-bottom: 14px;
-}
-
-.ticket-bullet {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 18px;
-  height: 18px;
-
-  border-radius: 999px;
-
-  color: var(--main-color);
-  background: rgba(131, 31, 193, 0.12);
-  border: 1px solid rgba(131, 31, 193, 0.16);
-
-  line-height: 1;
-  font-weight: 900;
-}
-
-/* button like sabzlearn: outline / soft background */
-.details-btn {
-  border: 1px solid var(--border-profile);
-  background: var(--FBFBFB);
-  color: var(--txt);
-
-  cursor: pointer;
-
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-
-  padding: 10px 14px;
-  border-radius: 14px;
-
-  transition: all 0.25s ease;
+  line-height: 1.7;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.details-btn:hover {
-  transform: translateY(-2px);
-  background: var(--slider-btn);
-  color: var(--main-color);
-  border-color: var(--levelC698E2);
-}
-
-/* meta row now contains blocks (icon + label + value) */
-.ticket-meta-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
-  padding: 8px 14px;
-  border-radius: 999px;
-
-  background: var(--FBFBFB);
-  border: 1px solid var(--border-profile);
-
-  color: var(--txt);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.ticket-meta-item svg {
-  font-size: 16px;
-  color: var(--txt-color2);
-}
-
-.ticket-meta-item span {
-  /* label text */
-  padding: 0; /* override old .ticket-meta span padding */
-  background: unset; /* override */
-  border: none; /* override */
-  color: var(--txt-color2);
-  font-size: 12px;
-}
-
-.ticket-meta-item strong {
-  font-size: 12px;
-  color: var(--txt);
-  font-weight: 800;
-}
-
-/* make status badge work inside meta-item strong */
-.ticket-meta-item .status.open,
-.ticket-meta-item .status.closed,
-.ticket-meta-item .status.answered {
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-weight: 800;
-}
-
-/* Responsive: keep layout nice on small widths */
-@media (max-width: 900px) {
-  .ticket-top {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .details-btn {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-/* base badge */
 .status {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  padding: 6px 12px;
-  border-radius: 999px;
-
-  font-weight: 800;
-  font-size: 12px;
-  line-height: 1;
-
-  border: none;
+  flex-shrink: 0;
+  min-height: 2.8rem;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-/* answered */
-.answered {
-  background-color: var(--ECFFEA);
-  color: #12de00;
-}
-
-/* closed */
-.closed {
-  background-color: var(--380F0F);
-  color: red;
-}
-
-/* open */
 .open {
   background-color: var(--FFF2D5);
-  color: #ffae00;
+  color: var(--processing);
+}
+
+.closed {
+  background-color: var(--380F0F);
+  color: var(--unpaid);
+}
+
+.answered {
+  background-color: var(--ECFFEA);
+  color: var(--delivered);
+}
+
+.pending {
+  background-color: var(--cart-bg-color);
+  color: var(--delivering);
+}
+
+.ticket-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.6rem;
+  min-width: 0;
+}
+
+.ticket-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  color: var(--txt-color2);
+  font-size: 1.1rem;
+}
+
+.ticket-meta-item svg {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--svg-color);
+}
+
+.ticket-meta-item span {
+  flex-shrink: 0;
+}
+
+.ticket-meta-item strong {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--txt-color3);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 0.8rem;
+  min-height: 3.8rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 0.8rem;
+  background-color: var(--bg-color-dashboard2);
+  color: var(--txt-color3);
+  font-family: var(--primary-font);
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+.details-btn:hover:not(:disabled) {
+  border-color: var(--levelC698E2);
+  background-color: var(--e3ffffbd);
+  color: var(--main-color);
+}
+
+.details-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.details-btn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.details-btn:focus-visible,
+.new-ticket-btn:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 0.3rem;
+}
+
+.tickets-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  min-height: 24rem;
+  padding: 3.2rem 2rem;
+  border: 1px dashed var(--border-color2);
+  border-radius: 1.2rem;
+  background-color: var(--bg-color-dashboard);
+  text-align: center;
+}
+
+.tickets-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 1.2rem;
+  background-color: var(--e3ffffbd);
+  color: var(--main-color);
+}
+
+.tickets-empty-icon svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.tickets-empty h3 {
+  margin: 0;
+  color: var(--txt-color3);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.tickets-empty p {
+  max-width: 38rem;
+  margin: 0 0 0.8rem;
+  color: var(--txt-color2);
+  font-size: 1.2rem;
+  line-height: 1.9;
+}
+
+@media (max-width: 1200px) {
+  .ticket-card {
+    gap: 1.2rem;
+  }
+
+  .ticket-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .tickets-page {
+    gap: 1.8rem;
+  }
+
+  .ticket-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.4rem;
+    padding: 1.4rem;
+  }
+
+  .ticket-card-main {
+    width: 100%;
+  }
+
+  .details-btn {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 576px) {
+  .tickets-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .tickets-heading {
+    width: 100%;
+  }
+
+  .new-ticket-btn {
+    min-height: 3.8rem;
+  }
+
+  .ticket-card-heading {
+    align-items: flex-start;
+  }
+
+  .ticket-title h3 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ticket-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 1rem;
+  }
+
+  .ticket-meta-item {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .details-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .ticket-card-heading {
+    flex-wrap: wrap;
+  }
+
+  .ticket-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tickets-empty {
+    padding: 2.4rem 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-card,
+  .details-btn,
+  .new-ticket-btn {
+    transition: none;
+  }
 }

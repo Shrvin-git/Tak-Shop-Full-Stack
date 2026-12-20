@@ -1,8 +1,8 @@
 import CartItemCard from "./CartItemCard";
-import styles from "./CartOverview.module.css";
 import InvoiceBox from "./InvoiceBox";
+import styles from "./CartOverview.module.css";
 
-function CartOverview({
+export default function CartOverview({
   cart,
   inc,
   dec,
@@ -16,30 +16,32 @@ function CartOverview({
   payable,
 }) {
   return (
-    <div className={styles["cart-wrapper"]}>
-      <div className={styles["cart-right"]}>
-        {cart.map((item) => (
-          <CartItemCard
-            key={item.id}
-            item={item}
-            onInc={() => inc(item.id)}
-            onDec={() => dec(item.id)}
-            onRemove={() => remove(item.id)}
-          />
-        ))}
+    <section className={styles.cartWrapper}>
+      <div className={styles.cartItems}>
+        <div className={styles.listHeader}>
+          <h2>سبد خرید</h2>
+          <span>{itemsCount.toLocaleString("fa-IR")} کالا</span>
+        </div>
+        <div className={styles.itemsList}>
+          {cart.map((item) => (
+            <CartItemCard
+              key={item.id}
+              item={item}
+              onInc={() => inc(item.id)}
+              onDec={() => dec(item.id)}
+              onRemove={() => remove(item.id)}
+            />
+          ))}
+        </div>
       </div>
-
-     
       <InvoiceBox
         totalPrice={totalPrice}
         discount={discount}
         shipping={shipping}
         payable={payable}
-        setStep={setStep}
         step={step}
+        setStep={setStep}
       />
-    </div>
+    </section>
   );
 }
-
-export default CartOverview;

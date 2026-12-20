@@ -1,4 +1,6 @@
+
 "use client";
+
 import Link from "next/link";
 import styles from "./Table.module.css";
 
@@ -22,31 +24,41 @@ function TicketTable({
             <th>عملیات</th>
           </tr>
         </thead>
+
         <tbody>
           {tickets.map((ticket, index) => (
             <tr key={ticket._id || index}>
               <td>{firstIndex + index + 1}</td>
-              <td>{ticket.user.userName}</td>
+
+              <td>{ticket.user?.userName || "-"}</td>
+
               <td>
-                <div className={styles["product-name"]}>
+                <div className={styles["ticket-name"]}>
                   <Link
-                    className={styles["product-link"]}
+                    className={styles["ticket-link"]}
                     href={`/p-admin/tickets/${ticket._id}`}
                   >
                     {ticket.title}
                   </Link>
                 </div>
               </td>
+
               <td>{ticket.department?.title || "-"}</td>
-              <td>{new Date(ticket.createdAt).toLocaleDateString("fa-IR")}</td>
+
+              <td>
+                {ticket.createdAt
+                  ? new Date(ticket.createdAt).toLocaleDateString("fa-IR")
+                  : "-"}
+              </td>
+
               <td>
                 <span
-                  className={`${styles["status"]} ${
+                  className={`${styles.status} ${
                     ticket.status === "answered"
-                      ? styles["active"]
+                      ? styles.active
                       : ticket.status === "closed"
-                        ? styles["closed"]
-                        : styles["inactive"]
+                        ? styles.closed
+                        : styles.inactive
                   }`}
                 >
                   {ticket.status === "answered"
@@ -56,22 +68,40 @@ function TicketTable({
                       : "در انتظار"}
                 </span>
               </td>
+
               <td>
-                <div
-                  onClick={() => onDeleteTicket(ticket._id)}
-                  className={styles["delete-icon"]}
-                >
-                  <img src="/icons/icon32.svg" alt="حذف" />
-                </div>
-                <div
-                  onClick={() => onOpenTicketDetails(ticket)}
-                  className={styles["edit-icon"]}
-                >
-                  <img src="/icons/icon33.svg" alt="ویرایش" />
+                <div className={styles["table-actions"]}>
+                  <button
+                    type="button"
+                    className={styles["delete-icon"]}
+                    onClick={() => onDeleteTicket(ticket._id)}
+                    aria-label="حذف تیکت"
+                    title="حذف تیکت"
+                  >
+                    <img src="/icons/icon32.svg" alt="" />
+                  </button>
+
+                  <button
+                    type="button"
+                    className={styles["edit-icon"]}
+                    onClick={() => onOpenTicketDetails(ticket)}
+                    aria-label="مشاهده جزئیات تیکت"
+                    title="مشاهده جزئیات"
+                  >
+                    <img src="/icons/icon33.svg" alt="" />
+                  </button>
                 </div>
               </td>
             </tr>
           ))}
+
+          {tickets.length === 0 && (
+            <tr>
+              <td colSpan={7} className={styles["empty-state"]}>
+                تیکتی برای نمایش وجود ندارد.
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
     </div>

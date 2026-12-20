@@ -1,9 +1,19 @@
+
 "use client";
-import { useEffect, useState } from "react";
+
+import { useEffect, useMemo, useState } from "react";
 import styles from "@/components/templates/user-panel/orders/orders.module.css";
 import UserPanelHeader from "@/components/modules/user-panel/UserPanelHeader";
 import OrderFilter from "@/components/templates/user-panel/orders/OrderFilter";
 import OrderCard from "@/components/templates/user-panel/orders/OrderCard";
+
+const getOrderTab = (status) => {
+  if (["delivered"].includes(status)) return 1;
+
+  if (["canceled", "cancelled", "returned"].includes(status)) return 2;
+
+  return 0;
+};
 
 export default function Page() {
   const [activeTab, setActiveTab] = useState(0);
@@ -15,14 +25,17 @@ export default function Page() {
     const fetchUser = async () => {
       try {
         const res = await fetch("/api/auth/me");
-        if (res.ok) {
-          const data = await res.json();
-          setUserInfo(data.user);
+
+        if (!res.ok) {
+          setUserInfo(null);
+          return;
         }
+
+        const data = await res.json();
+        setUserInfo(data.user || null);
       } catch (err) {
         console.error("User fetch error:", err);
-      } finally {
-        setLoading(false);
+        setUserInfo(null);
       }
     };
 
@@ -30,13 +43,25 @@ export default function Page() {
   }, []);
 
   useEffect(() => {
-    if (!userInfo?._id) return;
+    if (!userInfo?._id) {
+      setOrders([]);
+      setLoading(false);
+      return;
+    }
 
     const fetchOrders = async () => {
       try {
         setLoading(true);
+
         const res = await fetch(`/api/orders/${userInfo._id}`);
+
+        if (!res.ok) {
+          setOrders([]);
+          return;
+        }
+
         const data = await res.json();
+
         setOrders(Array.isArray(data.orders) ? data.orders : []);
       } catch (err) {
         console.error("Orders fetch error:", err);
@@ -47,52 +72,67 @@ export default function Page() {
     };
 
     fetchOrders();
-  }, [userInfo]);
+  }, [userInfo?._id]);
 
-  if (loading) return <div>در حال بارگذاری...</div>;
+  const filteredOrders = useMemo(
+    () => orders.filter((order) => getOrderTab(order.status) === activeTab),
+    [orders, activeTab],
+  );
+
+  if (loading) {
+    return (
+      <div className={styles["orders-loading"]}>
+        <span className={styles["loading-spinner"]} />
+        <p>در حال دریافت سفارش‌ها...</p>
+      </div>
+    );
+  }
 
   return (
-    <div className={styles["user-order"]} style={{ display: "block" }}>
+    <section className={styles["user-order"]}>
       <div className={styles["user-panel-header"]}>
-        <UserPanelHeader title="سفارش ها" desc="سفارش های خود را مشاهده کنید" />
+        <UserPanelHeader
+          title="سفارش‌های من"
+          desc="در این بخش می‌توانید سفارش‌ها و وضعیت ارسال آن‌ها را مشاهده کنید."
+        />
       </div>
 
-      {orders?.length > 0 ? (
-        <div className={styles["user-otder-wrapper"]}>
-          <div className={styles["user-otder-header"]}>
-            <h1>سفارش ها</h1>
+      {orders.length > 0 ? (
+        <div className={styles["user-order-wrapper"]}>
+          <div className={styles["user-order-header"]}>
+            <div className={styles["orders-heading"]}>
+              <h2>تاریخچه سفارش‌ها</h2>
+              <span>{orders.length.toLocaleString("fa-IR")} سفارش</span>
+            </div>
 
-            <OrderFilter active={activeTab} onChange={setActiveTab} />
+            <OrderFilter
+              active={activeTab}
+              onChange={setActiveTab}
+              orders={orders}
+            />
           </div>
 
-          {orders.map((order) => (
-            <OrderCard key={order._id} order={order} />
-          ))}
+          {filteredOrders.length > 0 ? (
+            <div className={styles["orders-list"]}>
+              {filteredOrders.map((order) => (
+                <OrderCard key={order._id} order={order} />
+              ))}
+            </div>
+          ) : (
+            <div className={styles["empty-orders"]}>
+              <span className={styles["empty-orders-icon"]}>◇</span>
+              <h3>سفارشی در این دسته وجود ندارد</h3>
+              <p>در حال حاضر سفارشی برای نمایش در این بخش ثبت نشده است.</p>
+            </div>
+          )}
         </div>
       ) : (
-        <div class={styles.empty}>
-          <span>لیست علاقه مندی ها خالیست</span>
+        <div className={styles["empty-orders"]}>
+          <span className={styles["empty-orders-icon"]}>◇</span>
+          <h3>هنوز سفارشی ثبت نکرده‌اید</h3>
+          <p>بعد از ثبت اولین سفارش، اطلاعات آن را می‌توانید از این بخش مشاهده کنید.</p>
         </div>
       )}
-    </div>
+    </section>
   );
-}
-
-// ! Backup
-{
-  /* <div className={styles["user-otder-wrapper"]}>
-  <div className={styles["user-otder-header"]}>
-    <h1>سفارش ها</h1>
-
-    <OrderFilter active={activeTab} onChange={setActiveTab} />
-  </div>
-
-  {orders?.length > 0 ? (
-    orders.map((order) => <OrderCard key={order._id} order={order} />)
-  ) : (
-    <div class={styles.empty}>
-      <span>لیست علاقه مندی ها خالیست</span>
-    </div>
-  )}
-</div>; */
 }

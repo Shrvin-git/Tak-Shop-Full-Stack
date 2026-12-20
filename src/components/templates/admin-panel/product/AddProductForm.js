@@ -1,10 +1,7 @@
-'use client'
+"use client";
 
 import styles from "./AddProductForm.module.css";
-import { useRouter } from "next/navigation";
-import { showSwal } from "@/utils/helper";
-
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const initialFormState = {
   title: "",
@@ -74,24 +71,27 @@ function AddProductForm({
     setLoading(false);
   };
 
-  const handleInputChange = (e) => {
-    const { name, value, type, checked } = e.target;
+  const handleInputChange = (event) => {
+    const { name, value, type, checked } = event.target;
+
     setForm((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
   };
 
-  const handleDimensionChange = (e) => {
-    const { name, value } = e.target;
+  const handleDimensionChange = (event) => {
+    const { name, value } = event.target;
+
     setDimensions((prev) => ({
       ...prev,
       [name]: value,
     }));
   };
 
-  const handleVariantChange = (e) => {
-    const { name, value } = e.target;
+  const handleVariantChange = (event) => {
+    const { name, value } = event.target;
+
     setVariant((prev) => ({
       ...prev,
       [name]: value,
@@ -99,13 +99,14 @@ function AddProductForm({
   };
 
   const handleAttributeAdd = () => {
-    if (!attributeName.trim() || !attributeValue.trim()) return;
+    const name = attributeName.trim();
+    const value = attributeValue.trim();
 
-    setAttributes((prev) => [
-      ...prev,
-      { name: attributeName.trim(), value: attributeValue.trim() },
-    ]);
+    if (!name || !value) return;
 
+    if (attributes.some((attribute) => attribute.name === name)) return;
+
+    setAttributes((prev) => [...prev, { name, value }]);
     setAttributeName("");
     setAttributeValue("");
   };
@@ -114,25 +115,25 @@ function AddProductForm({
     setAttributes((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleTagAdd = (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const value = tagInput.trim();
-      if (!value) return;
-      if (tags.includes(value)) return;
+  const handleTagAdd = (event) => {
+    if (event.key !== "Enter") return;
 
-      setTags((prev) => [...prev, value]);
-      setTagInput("");
-    }
+    event.preventDefault();
+
+    const value = tagInput.trim();
+
+    if (!value || tags.includes(value)) return;
+
+    setTags((prev) => [...prev, value]);
+    setTagInput("");
   };
 
   const handleTagRemove = (tagToRemove) => {
     setTags((prev) => prev.filter((tag) => tag !== tagToRemove));
   };
 
-  const handleImageChange = (e) => {
-    const files = Array.from(e.target.files || []);
-    setImages(files);
+  const handleImageChange = (event) => {
+    setImages(Array.from(event.target.files || []));
   };
 
   const buildPayload = () => {
@@ -152,42 +153,42 @@ function AddProductForm({
       dimensions,
       tags,
       images,
-      isFeatured: !!form.isFeatured,
+      isFeatured: Boolean(form.isFeatured),
     };
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (loading) return;
 
     try {
       setLoading(true);
 
       const payload = buildPayload();
-
       const formData = new FormData();
 
-      // فیلدهای ساده
       Object.keys(payload).forEach((key) => {
         if (
-          key !== "images" &&
-          key !== "attributes" &&
-          key !== "variants" &&
-          key !== "variant" &&
-          key !== "dimensions" &&
-          key !== "tags"
+          ![
+            "images",
+            "attributes",
+            "variants",
+            "variant",
+            "dimensions",
+            "tags",
+          ].includes(key)
         ) {
           formData.append(key, payload[key]);
         }
       });
 
-      // آبجکت‌ها و آرایه‌ها
       formData.append("attributes", JSON.stringify(payload.attributes));
-      formData.append("variants", JSON.stringify(variants));
+      formData.append("variants", JSON.stringify(payload.variants));
       formData.append("variant", JSON.stringify(payload.variant || {}));
-      formData.append("dimensions", JSON.stringify(dimensions));
-      formData.append("tags", JSON.stringify(tags));
+      formData.append("dimensions", JSON.stringify(payload.dimensions));
+      formData.append("tags", JSON.stringify(payload.tags));
 
-      // ✅ چند عکس
       images.forEach((file) => {
         formData.append("images", file);
       });
@@ -199,59 +200,40 @@ function AddProductForm({
 
       const method = isEditMode && selectedProduct?._id ? "PUT" : "POST";
 
-      const res = await fetch(url, {
+      const response = await fetch(url, {
         method,
-        body: formData, // ❗ بدون Content-Type
+        body: formData,
       });
 
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
         throw new Error(errorData?.message || "خطا در ذخیره محصول");
       }
 
-      const result = await res.json();
+      const result = await response.json();
 
-      if (onSuccess) onSuccess(result);
-
+      await onSuccess?.(result);
       resetForm();
       onClose?.();
     } catch (error) {
       console.error("Submit error:", error);
-      alert(error.message || "خطای نامشخص در ثبت محصول");
+      window.alert(error.message || "خطای نامشخص در ثبت محصول");
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (!selectedCategory) {
-      setDynamicAttributes({});
-      return;
-    }
-
-    const selectedCat = categories.find((cat) => cat._id === selectedCategory);
-
-    if (!selectedCat?.attributeGroups) return;
-
-    const initialDynamicAttrs = {};
-
-    selectedCat.attributeGroups.forEach((group) => {
-      group.attributes.forEach((attr) => {
-        initialDynamicAttrs[attr.name] = "";
-      });
-    });
-
-    setDynamicAttributes(initialDynamicAttrs);
-  }, [selectedCategory, categories]);
-
-  useEffect(() => {
     const loadCategories = async () => {
       try {
-        const res = await fetch("/api/category");
-        const data = await res.json();
-        setCategories(data.allCategories || []);
-      } catch (err) {
-        console.error(err);
+        const response = await fetch("/api/category");
+        const data = await response.json();
+
+        setCategories(
+          Array.isArray(data.allCategories) ? data.allCategories : [],
+        );
+      } catch (error) {
+        console.error("Category loading error:", error);
       }
     };
 
@@ -259,367 +241,615 @@ function AddProductForm({
   }, []);
 
   useEffect(() => {
-    if (!isEditMode || !selectedProduct) return;
+    if (!isOpen) return;
+
+    if (!isEditMode || !selectedProduct) {
+      resetForm();
+      return;
+    }
 
     setForm({
       title: selectedProduct.title || "",
       slug: selectedProduct.slug || "",
       brand: selectedProduct.brand || "",
-      price: selectedProduct.price || "",
-      discountPrice: selectedProduct.discountPrice || "",
-      stock: selectedProduct.stock || "",
+      price: selectedProduct.price ?? "",
+      discountPrice: selectedProduct.discountPrice ?? "",
+      stock: selectedProduct.stock ?? "",
       sku: selectedProduct.sku || "",
       shortDescription: selectedProduct.shortDescription || "",
       description: selectedProduct.description || "",
       status: selectedProduct.status || "draft",
-      isFeatured: selectedProduct.isFeatured || false,
+      isFeatured: Boolean(selectedProduct.isFeatured),
     });
 
     const categoryId =
       typeof selectedProduct.category === "object"
-        ? selectedProduct.category._id
+        ? selectedProduct.category?._id
         : selectedProduct.category;
 
     setSelectedCategory(categoryId || "");
-
     setAttributes(selectedProduct.attributes || []);
 
     const dynAttrs = {};
-    selectedProduct.attributes?.forEach((attr) => {
-      dynAttrs[attr.name] = attr.value;
-    });
-    setDynamicAttributes(dynAttrs);
 
+    selectedProduct.attributes?.forEach((attribute) => {
+      dynAttrs[attribute.name] = attribute.value;
+    });
+
+    setDynamicAttributes(dynAttrs);
     setDimensions(selectedProduct.dimensions || initialDimensionsState);
     setTags(selectedProduct.tags || []);
     setVariants(selectedProduct.variants || []);
     setVariant(selectedProduct.variant || initialVariantState);
-  }, [selectedProduct, isEditMode]);
+    setImages([]);
+  }, [isOpen, selectedProduct, isEditMode]);
+
+  useEffect(() => {
+    if (!selectedCategory) {
+      setDynamicAttributes({});
+      return;
+    }
+
+    const selectedCat = categories.find(
+      (category) => category._id === selectedCategory,
+    );
+
+    if (!selectedCat?.attributeGroups) return;
+
+    setDynamicAttributes((prev) => {
+      const nextAttributes = {};
+
+      selectedCat.attributeGroups.forEach((group) => {
+        group.attributes.forEach((attribute) => {
+          nextAttributes[attribute.name] = prev[attribute.name] ?? "";
+        });
+      });
+
+      return nextAttributes;
+    });
+  }, [selectedCategory, categories]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape" && !loading) {
+        onClose?.();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [isOpen, loading, onClose]);
 
   if (!isOpen) return null;
 
+  const currentCategory = categories.find(
+    (category) => category._id === selectedCategory,
+  );
+
   return (
-    <div className={styles["overlay"]}>
-      <div className={styles["modalContent"]}>
-        <div className={styles["modalHeader"]}>
-          <h2>{isEditMode ? "ویرایش محصول" : "افزودن محصول جدید"}</h2>
+    <div
+      className={styles.overlay}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !loading) {
+          onClose?.();
+        }
+      }}
+    >
+      <div
+        className={styles.modalContent}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-form-title"
+      >
+        <div className={styles.modalHeader}>
+          <div className={styles.modalHeader__content}>
+            <span className={styles.modalHeader__eyebrow}>مدیریت محصولات</span>
+            <h2 id="product-form-title">
+              {isEditMode ? "ویرایش محصول" : "افزودن محصول جدید"}
+            </h2>
+            <p>اطلاعات محصول، مشخصات و موجودی آن را مدیریت کنید.</p>
+          </div>
+
           <button
             type="button"
             onClick={onClose}
-            className={styles["closeBtn"]}
+            className={styles.closeBtn}
+            disabled={loading}
+            aria-label="بستن فرم"
           >
             ×
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className={styles["productForm"]}>
-          <div className={styles["formGrid"]}>
-            <div className={styles["formGroup"]}>
-              <label>عنوان محصول</label>
-              <input
-                type="text"
-                name="title"
-                value={form.title}
+        <form onSubmit={handleSubmit} className={styles.productForm}>
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionHeader__number}>۰۱</span>
+              <div>
+                <h3>اطلاعات اصلی</h3>
+                <p>مشخصات پایه و اطلاعات انتشار محصول</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.formGroup}>
+                <label htmlFor="product-title">عنوان محصول</label>
+                <input
+                  id="product-title"
+                  type="text"
+                  name="title"
+                  value={form.title}
+                  onChange={handleInputChange}
+                  placeholder="عنوان محصول را وارد کنید"
+                  required
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="product-slug">اسلاگ</label>
+                <input
+                  id="product-slug"
+                  type="text"
+                  name="slug"
+                  value={form.slug}
+                  onChange={handleInputChange}
+                  placeholder="product-slug"
+                  dir="ltr"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="product-brand">برند</label>
+                <input
+                  id="product-brand"
+                  type="text"
+                  name="brand"
+                  value={form.brand}
+                  onChange={handleInputChange}
+                  placeholder="نام برند"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="product-sku">SKU</label>
+                <input
+                  id="product-sku"
+                  type="text"
+                  name="sku"
+                  value={form.sku}
+                  onChange={handleInputChange}
+                  placeholder="شناسه محصول"
+                  dir="ltr"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="product-status">وضعیت انتشار</label>
+                <select
+                  id="product-status"
+                  name="status"
+                  value={form.status}
+                  onChange={handleInputChange}
+                >
+                  <option value="draft">پیش‌نویس</option>
+                  <option value="published">منتشر شده</option>
+                  <option value="archived">بایگانی</option>
+                </select>
+              </div>
+
+              <div className={`${styles.formGroup} ${styles.checkboxGroup}`}>
+                <label htmlFor="product-featured">
+                  <input
+                    id="product-featured"
+                    type="checkbox"
+                    name="isFeatured"
+                    checked={form.isFeatured}
+                    onChange={handleInputChange}
+                  />
+                  <span>نمایش به‌عنوان محصول ویژه</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionHeader__number}>۰۲</span>
+              <div>
+                <h3>قیمت و موجودی</h3>
+                <p>قیمت‌گذاری و تعداد محصولات قابل فروش</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.formGroup}>
+                <label htmlFor="product-price">قیمت اصلی</label>
+                <input
+                  id="product-price"
+                  type="number"
+                  min="0"
+                  name="price"
+                  value={form.price}
+                  onChange={handleInputChange}
+                  placeholder="قیمت به تومان"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="product-discount">قیمت با تخفیف</label>
+                <input
+                  id="product-discount"
+                  type="number"
+                  min="0"
+                  name="discountPrice"
+                  value={form.discountPrice}
+                  onChange={handleInputChange}
+                  placeholder="قیمت پس از تخفیف"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="product-stock">موجودی انبار</label>
+                <input
+                  id="product-stock"
+                  type="number"
+                  min="0"
+                  name="stock"
+                  value={form.stock}
+                  onChange={handleInputChange}
+                  placeholder="تعداد موجود"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionHeader__number}>۰۳</span>
+              <div>
+                <h3>توضیحات محصول</h3>
+                <p>معرفی و شرح کامل محصول</p>
+              </div>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label htmlFor="product-short-description">توضیح کوتاه</label>
+              <textarea
+                id="product-short-description"
+                name="shortDescription"
+                value={form.shortDescription}
                 onChange={handleInputChange}
-                required
+                placeholder="توضیح مختصری درباره محصول بنویسید"
+                rows={3}
               />
             </div>
 
-            <div className={styles["formGroup"]}>
-              <label>اسلاگ</label>
-              <input
-                type="text"
-                name="slug"
-                value={form.slug}
+            <div className={styles.formGroup}>
+              <label htmlFor="product-description">توضیحات کامل</label>
+              <textarea
+                id="product-description"
+                name="description"
+                value={form.description}
                 onChange={handleInputChange}
+                placeholder="توضیحات کامل محصول را وارد کنید"
+                rows={6}
               />
             </div>
+          </section>
 
-            <div className={styles["formGroup"]}>
-              <label>برند</label>
-              <input
-                type="text"
-                name="brand"
-                value={form.brand}
-                onChange={handleInputChange}
-              />
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionHeader__number}>۰۴</span>
+              <div>
+                <h3>دسته‌بندی و ویژگی‌های تخصصی</h3>
+                <p>انتخاب دسته‌بندی و تکمیل مشخصات مرتبط</p>
+              </div>
             </div>
 
-            <div className={styles["formGroup"]}>
-              <label>قیمت</label>
-              <input
-                type="number"
-                name="price"
-                value={form.price}
-                onChange={handleInputChange}
-              />
-            </div>
-
-            <div className={styles["formGroup"]}>
-              <label>قیمت تخفیف</label>
-              <input
-                type="number"
-                name="discountPrice"
-                value={form.discountPrice}
-                onChange={handleInputChange}
-              />
-            </div>
-
-            <div className={styles["formGroup"]}>
-              <label>موجودی</label>
-              <input
-                type="number"
-                name="stock"
-                value={form.stock}
-                onChange={handleInputChange}
-              />
-            </div>
-
-            <div className={styles["formGroup"]}>
-              <label>SKU</label>
-              <input
-                type="text"
-                name="sku"
-                value={form.sku}
-                onChange={handleInputChange}
-              />
-            </div>
-
-            <div className={styles["formGroup"]}>
-              <label>وضعیت</label>
+            <div className={styles.formGroup}>
+              <label htmlFor="product-category">دسته‌بندی محصول</label>
               <select
-                name="status"
-                value={form.status}
-                onChange={handleInputChange}
+                id="product-category"
+                value={selectedCategory}
+                onChange={(event) => setSelectedCategory(event.target.value)}
               >
-                <option value="draft">پیش‌نویس</option>
-                <option value="published">منتشر شده</option>
-                <option value="archived">بایگانی</option>
+                <option value="">انتخاب دسته‌بندی</option>
+                {categories.map((category) => (
+                  <option key={category._id} value={category._id}>
+                    {category.name ||
+                      category.title ||
+                      category.label ||
+                      category.categoryName ||
+                      "(بدون نام)"}
+                  </option>
+                ))}
               </select>
             </div>
 
-            <div
-              className={styles["formGroup"] + " " + styles["checkboxGroup"]}
-            >
-              <label>
-                <input
-                  type="checkbox"
-                  name="isFeatured"
-                  checked={form.isFeatured}
-                  onChange={handleInputChange}
-                />
-                محصول ویژه
-              </label>
-            </div>
-          </div>
+            {currentCategory?.attributeGroups?.length > 0 && (
+              <div className={styles.dynamicAttributes}>
+                {currentCategory.attributeGroups.map((group) => (
+                  <div key={group.name} className={styles.attributeGroup}>
+                    <h4 className={styles.attrHeader}>{group.title}</h4>
 
-          <div className={styles["formGroup"] + " " + styles["fullWidth"]}>
-            <label>توضیح کوتاه</label>
-            <textarea
-              name="shortDescription"
-              value={form.shortDescription}
-              onChange={handleInputChange}
-            />
-          </div>
-
-          <div className={styles["formGroup"] + " " + styles["fullWidth"]}>
-            <label>توضیحات</label>
-            <textarea
-              name="description"
-              value={form.description}
-              onChange={handleInputChange}
-            />
-          </div>
-
-          <div className={styles["section"]}>
-            <h3>دسته‌بندی</h3>
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-            >
-              <option value="">انتخاب دسته‌بندی</option>
-              {categories.map((cat) => (
-                <option key={cat._id} value={cat._id}>
-                  {cat.name ||
-                    cat.title ||
-                    cat.label ||
-                    cat.categoryName ||
-                    "(بدون نام)"}
-                </option>
-              ))}
-            </select>
-
-            {Object.keys(dynamicAttributes).length > 0 && (
-              <div className={styles["section"]}>
-                {selectedCategory && (
-                  <div className={styles["section"]}>
-                    <h3>ویژگی‌های محصول</h3>
-
-                    {categories
-                      .find((cat) => cat._id === selectedCategory)
-                      ?.attributeGroups?.map((group) => (
-                        <div
-                          key={group.name}
-                          className={styles["attributeGroup"]}
-                        >
-                          <h4 className={styles["attr-header"]}>
-                            {group.title}
-                          </h4>
-
-                          {group.attributes.map((attr) => (
-                            <div
-                              key={attr.name}
-                              className={styles["formGroup"]}
-                            >
-                              <label>{attr.label}</label>
-
-                              <input
-                                type="text"
-                                value={dynamicAttributes[attr.name] || ""}
-                                onChange={(e) =>
-                                  setDynamicAttributes((prev) => ({
-                                    ...prev,
-                                    [attr.name]: e.target.value,
-                                  }))
-                                }
-                              />
-                            </div>
-                          ))}
+                    <div className={styles.formGrid}>
+                      {group.attributes.map((attribute) => (
+                        <div key={attribute.name} className={styles.formGroup}>
+                          <label>{attribute.label}</label>
+                          <input
+                            type="text"
+                            value={dynamicAttributes[attribute.name] || ""}
+                            onChange={(event) =>
+                              setDynamicAttributes((prev) => ({
+                                ...prev,
+                                [attribute.name]: event.target.value,
+                              }))
+                            }
+                          />
                         </div>
                       ))}
+                    </div>
                   </div>
-                )}
+                ))}
               </div>
             )}
-          </div>
+          </section>
 
-          <div className={styles["section"]}>
-            <h3>ویژگی‌ها</h3>
-            <div className={styles["inlineRow"]}>
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionHeader__number}>۰۵</span>
+              <div>
+                <h3>ویژگی‌های دلخواه</h3>
+                <p>افزودن مشخصات تکمیلی برای محصول</p>
+              </div>
+            </div>
+
+            <div className={styles.inlineRow}>
               <input
                 type="text"
                 placeholder="نام ویژگی"
                 value={attributeName}
-                onChange={(e) => setAttributeName(e.target.value)}
+                onChange={(event) => setAttributeName(event.target.value)}
               />
+
               <input
                 type="text"
                 placeholder="مقدار ویژگی"
                 value={attributeValue}
-                onChange={(e) => setAttributeValue(e.target.value)}
+                onChange={(event) => setAttributeValue(event.target.value)}
               />
-              <button type="button" onClick={handleAttributeAdd}>
-                افزودن
+
+              <button
+                type="button"
+                onClick={handleAttributeAdd}
+                disabled={!attributeName.trim() || !attributeValue.trim()}
+              >
+                افزودن ویژگی
               </button>
             </div>
 
-            <ul>
-              {attributes.map((attr, index) => (
-                <li key={index}>
-                  {attr.name}: {attr.value}
-                  <button
-                    type="button"
-                    onClick={() => handleAttributeRemove(index)}
-                  >
-                    حذف
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+            {attributes.length > 0 && (
+              <ul className={styles.attributeList}>
+                {attributes.map((attribute, index) => (
+                  <li key={`${attribute.name}-${index}`}>
+                    <span>
+                      <strong>{attribute.name}</strong>
+                      <span>{attribute.value}</span>
+                    </span>
 
-          <div className={styles["section"]}>
-            <h3>ابعاد</h3>
-            <div className={styles["formGrid"]}>
+                    <button
+                      type="button"
+                      onClick={() => handleAttributeRemove(index)}
+                      aria-label={`حذف ویژگی ${attribute.name}`}
+                    >
+                      حذف
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionHeader__number}>۰۶</span>
+              <div>
+                <h3>ابعاد و وزن</h3>
+                <p>اطلاعات فیزیکی محصول</p>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.formGroup}>
+                <label htmlFor="product-length">طول</label>
+                <input
+                  id="product-length"
+                  type="number"
+                  min="0"
+                  name="length"
+                  value={dimensions.length}
+                  onChange={handleDimensionChange}
+                  placeholder="سانتی‌متر"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="product-width">عرض</label>
+                <input
+                  id="product-width"
+                  type="number"
+                  min="0"
+                  name="width"
+                  value={dimensions.width}
+                  onChange={handleDimensionChange}
+                  placeholder="سانتی‌متر"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="product-height">ارتفاع</label>
+                <input
+                  id="product-height"
+                  type="number"
+                  min="0"
+                  name="height"
+                  value={dimensions.height}
+                  onChange={handleDimensionChange}
+                  placeholder="سانتی‌متر"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="product-weight">وزن</label>
+                <input
+                  id="product-weight"
+                  type="number"
+                  min="0"
+                  name="weight"
+                  value={dimensions.weight}
+                  onChange={handleDimensionChange}
+                  placeholder="گرم"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionHeader__number}>۰۷</span>
+              <div>
+                <h3>تگ‌های محصول</h3>
+                <p>افزودن کلمات کلیدی برای دسته‌بندی بهتر</p>
+              </div>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label htmlFor="product-tags">تگ جدید</label>
               <input
+                id="product-tags"
                 type="text"
-                name="length"
-                placeholder="طول"
-                value={dimensions.length}
-                onChange={handleDimensionChange}
-              />
-              <input
-                type="text"
-                name="width"
-                placeholder="عرض"
-                value={dimensions.width}
-                onChange={handleDimensionChange}
-              />
-              <input
-                type="text"
-                name="height"
-                placeholder="ارتفاع"
-                value={dimensions.height}
-                onChange={handleDimensionChange}
-              />
-              <input
-                type="text"
-                name="weight"
-                placeholder="وزن"
-                value={dimensions.weight}
-                onChange={handleDimensionChange}
+                placeholder="تگ را وارد کنید و Enter بزنید"
+                value={tagInput}
+                onChange={(event) => setTagInput(event.target.value)}
+                onKeyDown={handleTagAdd}
               />
             </div>
-          </div>
 
-          <div className={styles["section"]}>
-            <h3>تگ‌ها</h3>
-            <input
-              type="text"
-              placeholder="تگ را وارد کنید و Enter بزنید"
-              value={tagInput}
-              onChange={(e) => setTagInput(e.target.value)}
-              onKeyDown={handleTagAdd}
-            />
-            <div className={styles["tagList"]}>
-              {tags.map((tag) => (
-                <span key={tag} className={styles["tagItem"]}>
-                  {tag}
-                  <button type="button" onClick={() => handleTagRemove(tag)}>
-                    ×
-                  </button>
+            {tags.length > 0 && (
+              <div className={styles.tagList}>
+                {tags.map((tag) => (
+                  <span key={tag} className={styles.tagItem}>
+                    {tag}
+                    <button
+                      type="button"
+                      onClick={() => handleTagRemove(tag)}
+                      aria-label={`حذف تگ ${tag}`}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionHeader__number}>۰۸</span>
+              <div>
+                <h3>تصاویر محصول</h3>
+                <p>انتخاب تصاویر برای نمایش در فروشگاه</p>
+              </div>
+            </div>
+
+            <div className={styles.fileUpload}>
+              <input
+                id="product-images"
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleImageChange}
+              />
+              <label htmlFor="product-images">
+                <span className={styles.fileUpload__icon}>↑</span>
+                <strong>انتخاب تصاویر محصول</strong>
+                <span>
+                  {images.length > 0
+                    ? `${images.length} تصویر انتخاب شده`
+                    : "امکان انتخاب چند تصویر وجود دارد"}
                 </span>
-              ))}
+              </label>
             </div>
-          </div>
+          </section>
 
-          <div className={styles["section"]}>
-            <h3>تصاویر</h3>
-            <input type="file" multiple onChange={handleImageChange} />
-          </div>
-
-          <div className={styles["section"]}>
-            <h3>واریانت</h3>
-            <div className={styles["formGrid"]}>
-              <input
-                type="text"
-                name="sku"
-                placeholder="SKU"
-                value={variant.sku}
-                onChange={handleVariantChange}
-              />
-              <input
-                type="number"
-                name="price"
-                placeholder="قیمت"
-                value={variant.price}
-                onChange={handleVariantChange}
-              />
-              <input
-                type="number"
-                name="stock"
-                placeholder="موجودی"
-                value={variant.stock}
-                onChange={handleVariantChange}
-              />
+          <section className={styles.formSection}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.sectionHeader__number}>۰۹</span>
+              <div>
+                <h3>واریانت محصول</h3>
+                <p>مشخصات نسخه یا حالت متغیر محصول</p>
+              </div>
             </div>
-          </div>
 
-          <div className={styles["actions"]}>
-            <button type="button" onClick={onClose} disabled={loading}>
+            <div className={styles.formGrid}>
+              <div className={styles.formGroup}>
+                <label htmlFor="variant-sku">SKU واریانت</label>
+                <input
+                  id="variant-sku"
+                  type="text"
+                  name="sku"
+                  value={variant.sku}
+                  onChange={handleVariantChange}
+                  dir="ltr"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="variant-price">قیمت واریانت</label>
+                <input
+                  id="variant-price"
+                  type="number"
+                  min="0"
+                  name="price"
+                  value={variant.price}
+                  onChange={handleVariantChange}
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="variant-stock">موجودی واریانت</label>
+                <input
+                  id="variant-stock"
+                  type="number"
+                  min="0"
+                  name="stock"
+                  value={variant.stock}
+                  onChange={handleVariantChange}
+                />
+              </div>
+            </div>
+          </section>
+
+          <div className={styles.actions}>
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={loading}
+              className={styles.cancelButton}
+            >
               انصراف
             </button>
-            <button type="submit" disabled={loading}>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className={styles.submitButton}
+            >
               {loading
                 ? "در حال ذخیره..."
                 : isEditMode
@@ -634,4 +864,3 @@ function AddProductForm({
 }
 
 export default AddProductForm;
-

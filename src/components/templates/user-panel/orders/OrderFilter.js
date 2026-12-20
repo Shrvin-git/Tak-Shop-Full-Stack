@@ -1,21 +1,44 @@
+
+"use client";
+
 import styles from "./orders.module.css";
 
-export default function OrderFilter({ active, onChange }) {
+const tabs = [
+  { label: "سفارش‌های جاری", value: 0 },
+  { label: "تحویل داده شده", value: 1 },
+  { label: "مرجوع شده", value: 2 },
+];
+
+const getOrderTab = (status) => {
+  if (status === "delivered") return 1;
+
+  if (["canceled", "cancelled", "returned"].includes(status)) return 2;
+
+  return 0;
+};
+
+export default function OrderFilter({ active, onChange, orders = [] }) {
+  const counts = tabs.map(
+    (tab) => orders.filter((order) => getOrderTab(order.status) === tab.value).length,
+  );
+
   return (
-    <div className={styles["user-otder-header-bottom"]}>
-      {["جاری", "تحویل داده شده", "مرجوع شده"].map((label, index) => (
-        <div
-          key={index}
-          className={`${styles["order-modes"]} ${active === index ? styles["order-modes--active"] : ""}`}
-          onClick={() => onChange(index)}
+    <div className={styles["order-filters"]} role="group" aria-label="فیلتر سفارش‌ها">
+      {tabs.map((tab, index) => (
+        <button
+          key={tab.value}
+          type="button"
+          className={`${styles["order-filter"]} ${
+            active === tab.value ? styles["order-filter-active"] : ""
+          }`}
+          onClick={() => onChange(tab.value)}
+          aria-pressed={active === tab.value}
         >
-          {label}
-          <span
-            className={`${styles["order-moodes-counter"]} ${active === index ? styles["active"] : ""}`}
-          >
-            {index === 0 ? 1 : index === 1 ? 16 : 6}
+          <span>{tab.label}</span>
+          <span className={styles["order-filter-count"]}>
+            {counts[index].toLocaleString("fa-IR")}
           </span>
-        </div>
+        </button>
       ))}
     </div>
   );

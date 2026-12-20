@@ -12,12 +12,11 @@ export default function ClientLayoutController({ children, user }) {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
 
-  // جلوگیری از اجرای قبل از mount
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // if (!mounted) return null;
+  if (!mounted) return null;
 
   const hiddenPaths = [
     "/p-user",

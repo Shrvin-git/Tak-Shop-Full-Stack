@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IoClose, IoSearchOutline, IoTimeOutline } from "react-icons/io5";
 import styles from "./Search.module.css";
@@ -8,7 +9,41 @@ import SearchResultItem from "./SearchResultItem";
 
 const QUICK_TAGS = ["لپ‌تاپ", "گوشی", "هدفون", "apple", "ساعت هوشمند"];
 
-const EMPTY_RESULTS = { products: [], articles: [], categories: [] };
+const EMPTY_RESULTS = {
+  products: [],
+  articles: [],
+  categories: [],
+};
+
+const normalize = {
+  product: (product) => ({
+    id: product._id,
+    type: "product",
+    title: product.title,
+    subtitle: "محصول",
+    image: product.images?.[0] ?? null,
+    price: product.price,
+    href: `/products/${product.category?.slug || product.category?._id || "unknown"}/${product._id}`,
+  }),
+
+  article: (article) => ({
+    id: article._id,
+    type: "article",
+    title: article.title,
+    subtitle: "مقاله",
+    image: article.coverImage ?? null,
+    href: `/blog/${article._id}`,
+  }),
+
+  category: (category) => ({
+    id: category._id,
+    type: "category",
+    title: category.title,
+    subtitle: "دسته‌بندی",
+    image: category.image ?? null,
+    href: `/categories/${category.slug || category._id}`,
+  }),
+};
 
 export default function Search({ isOpen, onClose }) {
   const [mounted, setMounted] = useState(false);
@@ -17,113 +52,174 @@ export default function Search({ isOpen, onClose }) {
   const [loading, setLoading] = useState(false);
 
   const inputRef = useRef(null);
-  const listRef = useRef(null);
-  const debounceRef = useRef(null);
+  const dialogRef = useRef(null);
 
-  // ── mount ──────────────────────────────────────────────
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // ── قفل اسکرول صفحه هنگام باز بودن modal ─────────────
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || !mounted) return;
 
+    const body = document.body;
     const scrollY = window.scrollY;
-
-    const timer = setTimeout(() => inputRef.current?.focus(), 100);
-
-    const handleEscape = (e) => {
-      if (e.key === "Escape") onClose();
+    const previousStyles = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
     };
 
-    document.body.style.position = "fixed";
-    document.body.style.top = `-${scrollY}px`;
-    document.body.style.left = "0";
-    document.body.style.right = "0";
-    document.body.style.width = "100%";
-    document.body.style.overflow = "hidden";
+    const previouslyFocused = document.activeElement;
 
-    window.addEventListener("keydown", handleEscape);
+    const focusTimer = window.setTimeout(() => {
+      inputRef.current?.focus();
+    }, 100);
+
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusableElements = dialogRef.current?.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+
+      if (!focusableElements?.length) return;
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (
+        event.shiftKey &&
+        document.activeElement === firstElement
+      ) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (
+        !event.shiftKey &&
+        document.activeElement === lastElement
+      ) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      clearTimeout(timer);
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.left = "";
-      document.body.style.right = "";
-      document.body.style.width = "";
-      document.body.style.overflow = "";
-      window.scrollTo(0, scrollY);
-      window.removeEventListener("keydown", handleEscape);
-    };
-  }, [isOpen, onClose]);
+      window.clearTimeout(focusTimer);
 
-  // ── سرچ با debounce ────────────────────────────────────
+      body.style.position = previousStyles.position;
+      body.style.top = previousStyles.top;
+      body.style.left = previousStyles.left;
+      body.style.right = previousStyles.right;
+      body.style.width = previousStyles.width;
+      body.style.overflow = previousStyles.overflow;
+
+      window.scrollTo(0, scrollY);
+
+      document.removeEventListener("keydown", handleKeyDown);
+
+      if (previouslyFocused instanceof HTMLElement) {
+        previouslyFocused.focus();
+      }
+    };
+  }, [isOpen, mounted, onClose]);
+
   useEffect(() => {
     const value = query.trim();
 
-    if (!value || value.length < 2) {
-      setResults(EMPTY_RESULTS);
-      return;
-    }
+    setResults(EMPTY_RESULTS);
+    setLoading(false);
 
-    clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(async () => {
+    if (!isOpen || value.length < 2) return;
+
+    const controller = new AbortController();
+
+    const timer = window.setTimeout(async () => {
       setLoading(true);
+
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(value)}`);
-        const data = await res.json();
+        const response = await fetch(
+          `/api/search?q=${encodeURIComponent(value)}`,
+          { signal: controller.signal },
+        );
+
+        if (!response.ok) {
+          throw new Error("Search request failed");
+        }
+
+        const data = await response.json();
+
+        if (controller.signal.aborted) return;
+
         setResults({
-          products: data.products ?? [],
-          articles: data.articles ?? [],
-          categories: data.categories ?? [],
+          products: Array.isArray(data.products) ? data.products : [],
+          articles: Array.isArray(data.articles) ? data.articles : [],
+          categories: Array.isArray(data.categories) ? data.categories : [],
         });
-      } catch (err) {
-        console.error("search error:", err);
-        setResults(EMPTY_RESULTS);
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error("Search error:", error);
+
+          setResults(EMPTY_RESULTS);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }, 400);
 
-    return () => clearTimeout(debounceRef.current);
-  }, [query]);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, isOpen]);
 
-  // ── reset وقتی modal بسته میشه ─────────────────────────
   useEffect(() => {
-    if (!isOpen) {
-      setQuery("");
-      setResults(EMPTY_RESULTS);
-    }
+    if (isOpen) return;
+
+    setQuery("");
+    setResults(EMPTY_RESULTS);
+    setLoading(false);
   }, [isOpen]);
 
-  // ── جلوگیری از bubble شدن scroll به overlay ───────────
-  const handleListWheel = (e) => {
-    const el = listRef.current;
-    if (!el) return;
+  const allItems = useMemo(
+    () => [
+      ...results.products.map(normalize.product),
+      ...results.articles.map(normalize.article),
+      ...results.categories.map(normalize.category),
+    ],
+    [results],
+  );
 
-    const atTop = el.scrollTop === 0;
-    const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight;
-
-    if ((atTop && e.deltaY < 0) || (atBottom && e.deltaY > 0)) {
-      e.preventDefault();
-    }
-    e.stopPropagation();
-  };
-
-  const totalResults =
-    results.products.length +
-    results.articles.length +
-    results.categories.length;
-
+  const totalResults = allItems.length;
   const hasQuery = query.trim().length > 0;
+  const hasValidQuery = query.trim().length >= 2;
   const hasResults = totalResults > 0;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
     const value = query.trim();
+
     if (!value) return;
+
     window.location.href = `/search?q=${encodeURIComponent(value)}`;
     onClose();
   };
@@ -133,105 +229,85 @@ export default function Search({ isOpen, onClose }) {
     inputRef.current?.focus();
   };
 
-  const handleOverlayMouseDown = (e) => {
-    if (e.target === e.currentTarget) onClose();
+  const handleOverlayMouseDown = (event) => {
+    if (event.target === event.currentTarget) {
+      onClose();
+    }
   };
 
   if (!mounted || !isOpen) return null;
 
-  // ── normalizer: داده خام DB رو به فرمت SearchResultItem تبدیل میکنه ──
-  const normalize = {
-    product: (p) => ({
-      id: p._id,
-      type: "product",
-      title: p.title,
-      subtitle: "محصول",
-      image: p.images?.[0] ?? null,
-      price: p.price,
-      href: `/products/${p.category?.slug || p.category?._id || "unknown"}/${p._id}`,
-    }),
-    article: (a) => ({
-      id: a._id,
-      type: "article",
-      title: a.title,
-      subtitle: "مقاله",
-      image: a.coverImage ?? null,
-      href: `/blog/${a._id}`,
-    }),
-    category: (c) => ({
-      id: c._id,
-      type: "category",
-      title: c.title,
-      subtitle: "دسته‌بندی",
-      image: c.image ?? null,
-      href: `/categories/${c.slug}`,
-    }),
-  };
-
-  const allItems = [
-    ...results.products.map(normalize.product),
-    ...results.articles.map(normalize.article),
-    ...results.categories.map(normalize.category),
-  ];
-
-  const getMeFunc = () => {
-    return true;
-  };
-
   return createPortal(
-    <div className={styles.overlay} onMouseDown={handleOverlayMouseDown}>
+    <div
+      className={styles.overlay}
+      onMouseDown={handleOverlayMouseDown}
+    >
       <section
+        ref={dialogRef}
         className={styles.searchPanel}
         role="dialog"
         aria-modal="true"
-        aria-label="جستجو در تک شاپ"
+        aria-labelledby="search-title"
+        dir="rtl"
       >
-        {/* هدر */}
         <div className={styles.topBar}>
-          <div>
+          <div className={styles.heading}>
             <span className={styles.breadcrumb}>تک شاپ / جستجو</span>
-            <h2 className={styles.title}>چی می‌خوای پیدا کنی؟</h2>
+            <h2 id="search-title" className={styles.title}>
+              چی می‌خوای پیدا کنی؟
+            </h2>
           </div>
+
           <button
             type="button"
             className={styles.closeButton}
             onClick={onClose}
             aria-label="بستن جستجو"
           >
-            <IoClose />
+            <IoClose aria-hidden="true" />
           </button>
         </div>
 
-        {/* اینپوت */}
         <form className={styles.searchBox} onSubmit={handleSubmit}>
-          <IoSearchOutline className={styles.searchIcon} aria-hidden="true" />
+          <IoSearchOutline
+            className={styles.searchIcon}
+            aria-hidden="true"
+          />
+
           <input
             ref={inputRef}
+            type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(event) => setQuery(event.target.value)}
             placeholder="نام محصول، برند، مقاله یا دسته‌بندی..."
             className={styles.input}
             autoComplete="off"
+            aria-label="عبارت مورد جستجو"
+            aria-controls="search-results"
           />
+
           {query && (
             <button
               type="button"
               className={styles.clearButton}
-              onClick={() => setQuery("")}
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
               aria-label="پاک کردن جستجو"
             >
-              <IoClose />
+              <IoClose aria-hidden="true" />
             </button>
           )}
         </form>
 
-        {/* پیشنهادات */}
         {!hasQuery && (
           <div className={styles.quickArea}>
             <div className={styles.sectionHeader}>
-              <IoTimeOutline />
+              <IoTimeOutline aria-hidden="true" />
               <span>جستجوهای پیشنهادی</span>
             </div>
+
             <div className={styles.tags}>
               {QUICK_TAGS.map((tag) => (
                 <button
@@ -247,24 +323,35 @@ export default function Search({ isOpen, onClose }) {
           </div>
         )}
 
-        {/* نتایج */}
         {hasQuery && (
           <div className={styles.resultsArea}>
             <div className={styles.resultsHeader}>
               <span>نتایج جستجو</span>
-              <small>{loading ? "..." : `${totalResults} مورد`}</small>
+
+              <small>
+                {loading
+                  ? "در حال جستجو..."
+                  : hasValidQuery
+                    ? `${totalResults.toLocaleString("fa-IR")} مورد`
+                    : "حداقل ۲ کاراکتر وارد کن"}
+              </small>
             </div>
 
-            {loading ? (
-              <div className={styles.loadingState}>
+            {!hasValidQuery ? (
+              <div className={styles.emptyState}>
+                <strong>عبارت جستجو کوتاه است</strong>
+                <p>برای جستجو حداقل دو کاراکتر وارد کن.</p>
+              </div>
+            ) : loading ? (
+              <div className={styles.loadingState} role="status">
                 <span className={styles.spinner} />
                 در حال جستجو...
               </div>
             ) : hasResults ? (
               <div
-                ref={listRef}
+                id="search-results"
                 className={styles.resultsList}
-                onWheel={handleListWheel}
+                aria-live="polite"
               >
                 {allItems.map((item) => (
                   <SearchResultItem
@@ -275,9 +362,11 @@ export default function Search({ isOpen, onClose }) {
                 ))}
               </div>
             ) : (
-              <div className={styles.emptyState}>
+              <div className={styles.emptyState} role="status">
                 <strong>نتیجه‌ای پیدا نشد</strong>
-                <p>عبارت دیگری را امتحان کن یا از کلمات کوتاه‌تر استفاده کن.</p>
+                <p>
+                  عبارت دیگری را امتحان کن یا از کلمات کوتاه‌تر استفاده کن.
+                </p>
               </div>
             )}
           </div>

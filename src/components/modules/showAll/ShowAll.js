@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { FiArrowLeft } from "react-icons/fi";
 import styles from "./ShowAll.module.css";
 
-function ShowAll({ href='/' }) {
+function ShowAll({ href = "/" }) {
   return (
-    <Link className={styles.show_all} href={'/'}>
+    <Link className={styles.show_all} href={href}>
       مشاهده همه
-      <img src="./icons/Vector (1).png" alt="" />
+      <FiArrowLeft />
     </Link>
   );
 }

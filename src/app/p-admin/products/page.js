@@ -1,3 +1,4 @@
+
 "use client";
 
 import Portal from "@/components/common/Portal";
@@ -10,7 +11,7 @@ import AddProductForm from "@/components/templates/admin-panel/product/AddProduc
 import Box from "@/components/templates/admin-panel/product/Box";
 import Table from "@/components/templates/admin-panel/product/Table";
 import styles from "@/styles/p-admin/product.module.css";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 function Page() {
   const [products, setProducts] = useState([]);
@@ -48,100 +49,99 @@ function Page() {
     setModalOpen(true);
   };
 
-  // -------------------------
-  //       Dynamic Filter
-  // -------------------------
   const filteredProducts = useMemo(() => {
-    let result = products;
-
     switch (filter) {
       case "active":
-        result = products.filter((p) => p.status === "active");
-        break;
+        return products.filter((product) => product.status === "active");
 
       case "inactive":
-        result = products.filter((p) => p.status === "inactive");
-        break;
+        return products.filter((product) => product.status === "inactive");
 
       case "outOfStock":
-        result = products.filter((p) => p.stock === 0);
-        break;
+        return products.filter((product) => product.stock === 0);
 
       case "categorized":
-        result = products.filter((p) => p.category && p.category !== "");
-        break;
-
-      case "all":
-        return products;
+        return products.filter(
+          (product) => product.category && product.category !== "",
+        );
 
       default:
         return products;
     }
-
-    return result;
   }, [filter, products]);
 
-  // -------------------------
-  // Stats
-  // -------------------------
   const totalProducts = products.length;
-  const outOfStockProducts = products.filter((p) => p.stock === 0).length;
-  const categorizedProducts = products.filter((p) => p.category).length;
-  const activeProducts = products.filter((p) => p.status === "active").length;
+  const outOfStockProducts = products.filter(
+    (product) => product.stock === 0,
+  ).length;
+  const categorizedProducts = products.filter(
+    (product) => product.category,
+  ).length;
 
   const paginatedProducts = filteredProducts.slice(firstIndex, lastIndex);
 
   return (
     <div className={styles["admin-page"]}>
       <div className={styles["admin-page__content"]}>
-        {/* Info Section */}
-        <div className={styles["main-info"]}>
+        <section className={styles["main-info"]}>
           <Box
-            title={"تعداد محصولات موجود"}
+            title="تعداد محصولات موجود"
             icon={<AllProducts />}
             value={totalProducts}
           />
+
           <Box
-            title={"تعداد محصولات تمام شده"}
+            title="تعداد محصولات تمام شده"
             icon={<EndProducts />}
             value={outOfStockProducts}
           />
+
           <Box
-            title={"محصولات دسته بندی شده"}
+            title="محصولات دسته‌بندی شده"
             icon={<CategoryProducts />}
             value={categorizedProducts}
           />
+
           <Box
-            title={"افزودن محصول جدید"}
+            title="افزودن محصول جدید"
             icon={<NewProduct />}
             onClick={handleAddClick}
           />
-        </div>
+        </section>
 
-        {/* Table */}
-        <div className={styles["product-table"]}>
-          <span className={styles["product-table-header"]}>جدول محصولات</span>
-
-          <div className={styles["filter-bar"]}>
-            <div className={styles["filter-bar__icon"]}>
-              <img src="/icons/icon30.svg" alt="icon30" />
-              <span>فیلتر بر اساس:</span>
+        <section className={styles["product-table"]}>
+          <div className={styles["product-table__header"]}>
+            <div className={styles["product-table__heading"]}>
+              <span className={styles["product-table__eyebrow"]}>
+                مدیریت موجودی
+              </span>
+              <h2 className={styles["product-table-header"]}>
+                جدول محصولات
+              </h2>
             </div>
 
-            <div className={styles["filter-bar__item"]}>
-              <select
-                value={filter}
-                onChange={(e) => {
-                  setFilter(e.target.value);
-                  setCurrentPage(1);
-                }}
-              >
-                <option value="all">۵ محصول آخر</option>
-                <option value="active">محصولات فعال</option>
-                <option value="inactive">محصولات غیرفعال</option>
-                <option value="outOfStock">ناموجود</option>
-                <option value="categorized">دارای دسته‌بندی</option>
-              </select>
+            <div className={styles["filter-bar"]}>
+              <div className={styles["filter-bar__icon"]}>
+                <img src="/icons/icon30.svg" alt="" />
+                <span>فیلتر بر اساس:</span>
+              </div>
+
+              <div className={styles["filter-bar__item"]}>
+                <select
+                  value={filter}
+                  onChange={(event) => {
+                    setFilter(event.target.value);
+                    setCurrentPage(1);
+                  }}
+                  aria-label="فیلتر محصولات"
+                >
+                  <option value="all">همه محصولات</option>
+                  <option value="active">محصولات فعال</option>
+                  <option value="inactive">محصولات غیرفعال</option>
+                  <option value="outOfStock">ناموجود</option>
+                  <option value="categorized">دارای دسته‌بندی</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -155,35 +155,35 @@ function Page() {
             <div className={styles.pagination_wrapper}>
               <Pagination
                 totalItems={filteredProducts}
-                pageSize={10}
+                pageSize={pageSize}
                 currentPage={currentPage}
                 onPageChange={setCurrentPage}
               />
             </div>
           </div>
+        </section>
 
-          {modalOpen && (
-            <Portal>
+        {modalOpen && (
+          <Portal>
+            <div
+              className={styles.modalOverlay}
+              onClick={() => setModalOpen(false)}
+            >
               <div
-                className={styles.modalOverlay}
-                onClick={() => setModalOpen(false)}
+                className={styles.modalContent}
+                onClick={(event) => event.stopPropagation()}
               >
-                <div
-                  className={styles.modalContent}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <AddProductForm
-                    isOpen={modalOpen}
-                    onClose={() => setModalOpen(false)}
-                    mode={mode}
-                    selectedProduct={selectedProduct}
-                    onSuccess={refreshProducts}
-                  />
-                </div>
+                <AddProductForm
+                  isOpen={modalOpen}
+                  onClose={() => setModalOpen(false)}
+                  mode={mode}
+                  selectedProduct={selectedProduct}
+                  onSuccess={refreshProducts}
+                />
               </div>
-            </Portal>
-          )}
-        </div>
+            </div>
+          </Portal>
+        )}
       </div>
     </div>
   );

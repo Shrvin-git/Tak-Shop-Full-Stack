@@ -1,33 +1,67 @@
 .all-products-sort {
   display: flex;
   align-items: center;
-  gap: 17px;
-  padding: 0 2rem 1px 0;
-  border-bottom: 1px solid #cccccc;
+  gap: 1.7rem;
+  padding: 0 2rem 1.2rem 0;
+  border-bottom: 1px solid var(--border-profile, #cccccc);
+  transition: opacity 0.2s ease;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none; /* مخفی کردن اسکرول‌بار در فایرفاکس */
+}
+
+.all-products-sort::-webkit-scrollbar {
+  display: none; /* مخفی کردن اسکرول‌بار در کروم و سافاری */
+}
+
+.all-products-sort.pending {
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 .all-products-sort h3 {
   font-weight: 600;
-  font-size: 20px;
-  color: var(--txt-black);
-}
-
-.all-products-sort span {
-  font-weight: 600;
   font-size: 1.6rem;
   color: var(--txt-black);
+  flex-shrink: 0;
 }
 
 .sort-items {
   display: flex;
-  gap: 17px;
+  gap: 1.5rem;
+  align-items: center;
 }
 
-.sort-items {
-  flex-wrap: wrap;
-}
-
-.all-products-sort span {
-  font-size: 1.4rem;
+.sort-btn {
+  background: transparent;
+  border: none;
+  padding: 0.6rem 1rem;
+  font-family: inherit;
+  font-size: 1.3rem;
   font-weight: 400;
+  color: var(--txt-black);
+  cursor: pointer;
+  border-radius: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.sort-btn:hover {
+  color: var(--primary, #6366f1);
+  background-color: var(--bg-color-violet, rgba(99, 102, 241, 0.08));
+}
+
+.sort-btn.active {
+  font-weight: 600;
+  color: var(--primary, #6366f1);
+  background-color: var(--bg-color-violet, rgba(99, 102, 241, 0.12));
+}
+
+@media (max-width: 776px) {
+  .all-products-sort {
+    padding: 0 1rem 1rem 0;
+    gap: 1rem;
+  }
+  .all-products-sort h3 {
+    font-size: 1.4rem;
+  }
 }

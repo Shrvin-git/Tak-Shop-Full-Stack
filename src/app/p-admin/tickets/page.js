@@ -1,80 +1,79 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Pagination from "@/components/shared/Pagination";
 import Box from "@/components/templates/admin-panel/tickets/Box";
 import Table from "@/components/templates/admin-panel/tickets/Table";
+import TicketDetails from "@/components/templates/admin-panel/tickets/TicketDetails";
 import styles from "@/styles/p-admin/tickets.module.css";
 import { FiList, FiAlertCircle, FiCheckCircle, FiLock } from "react-icons/fi";
-import TicketDetails from "@/components/templates/admin-panel/tickets/TicketDetails";
 import { showSwal } from "@/utils/helper";
 
 function Page() {
   const [isTicketDetailsOpen, setIsTicketDetailsOpen] = useState(false);
   const [selectedTicket, setSelectedTicket] = useState(null);
-
   const [tickets, setTickets] = useState([]);
   const [filter, setFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 10;
 
+  const pageSize = 10;
   const lastIndex = currentPage * pageSize;
   const firstIndex = lastIndex - pageSize;
 
-  const handleOpenTicketDetails = (ticket) => {
-    setSelectedTicket(ticket);
-    setIsTicketDetailsOpen(true);
-    console.log(isTicketDetailsOpen);
-    console.log(selectedTicket);
-  };
-
-  const refreshTickets = async () => {
+  const refreshTickets = useCallback(async () => {
     try {
       const res = await fetch("/api/ticket");
-      const data = await res.json();
 
+      if (!res.ok) {
+        throw new Error("خطا در دریافت تیکت‌ها");
+      }
+
+      const data = await res.json();
       setTickets(Array.isArray(data) ? data : data.tickets || []);
     } catch (error) {
       console.error("Error fetching tickets:", error);
     }
-  };
+  }, []);
 
   useEffect(() => {
     refreshTickets();
-  }, []);
+  }, [refreshTickets]);
+
+  const handleOpenTicketDetails = (ticket) => {
+    setSelectedTicket(ticket);
+    setIsTicketDetailsOpen(true);
+  };
+
+  const handleCloseTicketDetails = () => {
+    setIsTicketDetailsOpen(false);
+    setSelectedTicket(null);
+  };
 
   const filteredTickets = useMemo(() => {
-    let result = [...tickets];
-
     switch (filter) {
       case "pending":
-        result = tickets.filter((t) => t.status === "pending");
-        break;
-      case "answered":
-        result = tickets.filter((t) => t.status === "answered");
-        break;
-      case "closed":
-        result = tickets.filter((t) => t.status === "closed");
-        break;
-      case "all":
-      default:
-        result = tickets;
-    }
+        return tickets.filter((ticket) => ticket.status === "pending");
 
-    return result;
+      case "answered":
+        return tickets.filter((ticket) => ticket.status === "answered");
+
+      case "closed":
+        return tickets.filter((ticket) => ticket.status === "closed");
+
+      default:
+        return tickets;
+    }
   }, [filter, tickets]);
 
-  // -------------------------
-  //         Stats (آمار)
-  // -------------------------
-  const stats = useMemo(() => {
-    return {
+  const stats = useMemo(
+    () => ({
       total: tickets.length,
-      pending: tickets.filter((t) => t.status === "pending").length,
-      answered: tickets.filter((t) => t.status === "answered").length,
-      closed: tickets.filter((t) => t.status === "closed").length,
-    };
-  }, [tickets]);
+      pending: tickets.filter((ticket) => ticket.status === "pending").length,
+      answered: tickets.filter((ticket) => ticket.status === "answered").length,
+      closed: tickets.filter((ticket) => ticket.status === "closed").length,
+    }),
+    [tickets],
+  );
 
   const paginatedTickets = filteredTickets.slice(firstIndex, lastIndex);
 
@@ -85,67 +84,90 @@ function Page() {
       "warning",
       "آره",
       async () => {
-        const res = await fetch(`/api/ticket/${id}`, { method: "DELETE" });
-
-        if (res.status === 200) {
-          showSwal("موفق", "تیکت با موفقیت حذف شد", "success", "مرسی", () => {
-            window.location.reload();
+        try {
+          const res = await fetch(`/api/ticket/${id}`, {
+            method: "DELETE",
           });
-        } else {
-          const data = await res.json();
-          showSwal("خطا", data.message || "مشکلی پیش اومد.", "error");
+
+          if (res.status === 200) {
+            showSwal(
+              "موفق",
+              "تیکت با موفقیت حذف شد.",
+              "success",
+              "مرسی",
+              async () => {
+                await refreshTickets();
+              },
+            );
+          } else {
+            const data = await res.json();
+            showSwal("خطا", data.message || "مشکلی پیش آمد.", "error");
+          }
+        } catch (error) {
+          showSwal(
+            "خطای شبکه",
+            "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.",
+            "error",
+          );
         }
       },
       "لغو",
-      () => {
-        null;
-      },
+      () => {},
     );
   };
 
   return (
     <div className={styles["admin-page"]}>
       <div className={styles["admin-page__content"]}>
-        {/* Info Section (باکس های آماری) */}
         <div className={styles["main-info"]}>
           <Box
-            title={"کل تیکت‌ها"}
+            title="کل تیکت‌ها"
             icon={<FiList />}
             value={stats.total}
-            valueLabel={"تیکت"}
+            valueLabel="تیکت"
           />
+
           <Box
-            title={"در انتظار پاسخ"}
+            title="در انتظار پاسخ"
             icon={<FiAlertCircle />}
             value={stats.pending}
-            valueLabel={"تیکت"}
+            valueLabel="تیکت"
           />
+
           <Box
-            title={"پاسخ داده شده"}
+            title="پاسخ داده شده"
             icon={<FiCheckCircle />}
             value={stats.answered}
-            valueLabel={"تیکت"}
+            valueLabel="تیکت"
           />
+
           <Box
-            title={"تیکت‌های بسته"}
+            title="تیکت‌های بسته"
             icon={<FiLock />}
             value={stats.closed}
-            valueLabel={"تیکت"}
+            valueLabel="تیکت"
           />
         </div>
 
-        {/* Table Section */}
-        <div className={styles["product-table"]}>
-          <span className={styles["product-table-header"]}>جدول تیکت ها</span>
+        <section className={styles["product-table"]}>
+          <div className={styles["product-table__header"]}>
+            <div className={styles["product-table__heading"]}>
+              <span className={styles["product-table__eyebrow"]}>
+                پشتیبانی و ارتباط با کاربران
+              </span>
 
-          <div className={styles["filter-bar"]}>
+              <h2 className={styles["product-table-header"]}>مدیریت تیکت‌ها</h2>
+            </div>
+
+             <div className={styles["filter-bar"]}>
             <div className={styles["filter-bar__icon"]}>
-              <img src="/icons/icon30.svg" alt="filter" />
-              <span>فیلتر بر اساس وضعیت:</span>
+              <img src="/icons/icon30.svg" alt="" />
+              <label htmlFor="ticket-status-filter">فیلتر بر اساس وضعیت</label>
             </div>
 
             <div className={styles["filter-bar__item"]}>
               <select
+                id="ticket-status-filter"
                 value={filter}
                 onChange={(e) => {
                   setFilter(e.target.value);
@@ -159,6 +181,9 @@ function Page() {
               </select>
             </div>
           </div>
+          </div>
+
+       
 
           <div className={styles["table-products-information"]}>
             <Table
@@ -167,7 +192,9 @@ function Page() {
               onDeleteTicket={handleDeleteTicket}
               onOpenTicketDetails={handleOpenTicketDetails}
             />
+          </div>
 
+          {filteredTickets.length > pageSize && (
             <div className={styles.pagination_wrapper}>
               <Pagination
                 totalItems={filteredTickets}
@@ -176,24 +203,26 @@ function Page() {
                 onPageChange={setCurrentPage}
               />
             </div>
-          </div>
-        </div>
+          )}
+        </section>
       </div>
 
-      {/* مودال تیکت - خارج از محتوای اصلی رندر می‌شود */}
       {isTicketDetailsOpen && selectedTicket && (
         <div
           className={styles.modal_overlay}
-          onClick={() => setIsTicketDetailsOpen(false)} // کلیک روی فضای خالی مودال را می‌بندد
+          onClick={handleCloseTicketDetails}
         >
           <div
             className={styles.modal_content}
-            onClick={(e) => e.stopPropagation()} // جلوگیری از بسته شدن موقع کلیک داخل مودال
+            role="dialog"
+            aria-modal="true"
+            aria-label="جزئیات تیکت"
+            onClick={(e) => e.stopPropagation()}
           >
             <TicketDetails
               ticketId={selectedTicket._id}
-              setIsPageActive={() => setIsTicketDetailsOpen(false)}
-              refreshTickets={refreshTickets} // اگر نیاز به آپدیت وضعیت تیکت بعد از پاسخ دارید
+              setIsPageActive={handleCloseTicketDetails}
+              refreshTickets={refreshTickets}
             />
           </div>
         </div>

@@ -1,9 +1,10 @@
+
 "use client";
 
 import UserPanelHeader from "@/components/modules/user-panel/UserPanelHeader";
 import WishListProductCard from "@/components/modules/user-panel/WishListProductCard";
 import styles from "@/styles/p-user/WishlistProduct.module.css";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 function Page() {
   const [wishlists, setWishLists] = useState([]);
@@ -17,10 +18,9 @@ function Page() {
         if (!res.ok) throw new Error("خطا در دریافت علاقه‌مندی‌ها");
 
         const data = await res.json();
-
-        setWishLists(data); // کل لیست
+        setWishLists(data);
       } catch (error) {
-        console.log(error);
+        console.error(error);
       } finally {
         setLoading(false);
       }
@@ -29,35 +29,48 @@ function Page() {
     fetchWishlists();
   }, []);
 
+  const handleDelete = useCallback((favoriteId) => {
+    setWishLists((prev) =>
+      prev.filter((item) => item._id !== favoriteId)
+    );
+  }, []);
+
   return (
-    <div
-      id={styles["popular-product"]}
-      className={`${styles["popular-products"]} ${styles["user-panel"]} ${styles["user-panel--active"]}`}
-      style={{ display: "block" }}
-    >
+    <section className={styles["wishlist-page"]}>
       <UserPanelHeader
-        title={"علاقه مندی"}
-        desc={"در این بخش علاقه مندی های خودتون رو مشاهده میکنید"}
+        title="علاقه‌مندی‌ها"
+        desc="در این بخش می‌توانید محصولات مورد علاقه خود را مشاهده و مدیریت کنید."
       />
 
-      <div className={styles["popular-products-wrapper"]}>
+      <div className={styles["wishlist-content"]}>
         {loading ? (
-          <span>در حال بارگذاری...</span>
+          <div className={styles["wishlist-state"]}>
+            <span className={styles["loading-spinner"]} />
+            <span>در حال دریافت علاقه‌مندی‌ها...</span>
+          </div>
         ) : wishlists.length > 0 ? (
-          wishlists.map((item) => (
-            <WishListProductCard
-              key={item._id}
-              favoriteId={item._id}
-              {...item.product}
-            />
-          ))
+          <div className={styles["wishlist-grid"]}>
+            {wishlists.map((item) => (
+              <WishListProductCard
+                key={item._id}
+                favoriteId={item._id}
+                onDelete={handleDelete}
+                {...item.product}
+              />
+            ))}
+          </div>
         ) : (
-          <div className={styles.empty}>
-            <span>لیست علاقه مندی ها خالیست</span>
+          <div className={styles["wishlist-empty"]}>
+          
+            <h3>هنوز محصولی انتخاب نکرده‌اید</h3>
+            <p>
+              محصولاتی که به علاقه‌مندی‌های خود اضافه می‌کنید، در این قسمت
+              نمایش داده می‌شوند.
+            </p>
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }
 

@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { FiStar } from "react-icons/fi";
 import styles from "./productCard.module.css";
 
 function Card({ product }) {
   if (!product) return null;
+
   const hasDiscount =
     product.discountPrice && product.discountPrice < product.price;
 
@@ -20,51 +22,59 @@ function Card({ product }) {
 
   return (
     <Link
-      className={styles.link}
+      className={styles.productLink}
       href={`/products/${product.category.slug}/${product._id}`}
     >
-      <div className={styles["discount_left_item"]}>
-        <img
-          src={product.images?.[0] || "/images/default/default-laptop.png"}
-          alt={product.title}
-        />
+      <article className={styles.productCard}>
+        <div className={styles.cardTop}>
+          {hasDiscount && (
+            <span className={`${styles.badge} ${styles.discountBadge}`}>
+              {discountPercent.toLocaleString("fa-IR")}٪ تخفیف
+            </span>
+          )}
+        </div>
 
-        <div className={styles["discount_left_item_info"]}>
-          <span className={styles["discount_left_item_title"]}>
-            {product.title}
-          </span>
+        <div className={styles.productImageWrapper}>
+          <img
+            className={styles.productImage}
+            src={product.images?.[0] || "/images/default/default-laptop.png"}
+            alt={product.title}
+            loading="lazy"
+          />
+        </div>
 
-          <div className={styles["discount_left_item_rating"]}>
-            <span className={styles["product_send_post"]}>
+        <div className={styles.productDetails}>
+          <h3 className={styles.productTitle}>{product.title}</h3>
+
+          <div className={styles.productMeta}>
+            <span className={styles.productShipping}>
               <img src="/svgs/post.svg" alt="" />
               {product.stock > 0 ? "رایگان" : "ناموجود"}
             </span>
 
-            <span className={styles["product_rating_count"]}>
+            <span className={styles.productRating}>
+              <FiStar aria-hidden="true" />
               {product.score || 0}
-              <img src="/svgs/product-rating.svg" alt="" />
             </span>
           </div>
 
-          <div className={styles["product_org_price"]}>
+          <div className={styles.productPrice}>
             {hasDiscount && (
-              <>
-                <span className={styles["discount_range"]}>
-                  %{discountPercent}
+              <div className={styles.originalPriceWrapper}>
+                <span className={styles.originalPrice}>
+                  {formatPrice(product.price)}
+                  <span>تومان</span>
                 </span>
-
-                <span id="sss">
-                  <del>{formatPrice(product.price)}</del> تومان
-                </span>
-              </>
+              </div>
             )}
-          </div>
 
-          <h3 className={styles["orginal_price"]}>
-            {formatPrice(finalPrice)} تومان
-          </h3>
+            <div className={styles.currentPrice}>
+              <strong>{formatPrice(finalPrice)}</strong>
+              <span>تومان</span>
+            </div>
+          </div>
         </div>
-      </div>
+      </article>
     </Link>
   );
 }

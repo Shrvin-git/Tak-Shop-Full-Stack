@@ -1,13 +1,16 @@
+
 import Form from "@/components/templates/contact-us/Form";
 import styles from "@/styles/contact-us.module.css";
+import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 
-function page() {
+function Page() {
   return (
-    <div className={styles["contact-us"]}>
+    <main className={styles["contact-us"]}>
       <div className="container">
-        <div className={styles["contact-us-wrapper"]}>
+        <section className={styles["contact-us-wrapper"]}>
           <div className={styles["contact-us-right"]}>
             <h1>ارتباط با تک شاپ</h1>
+
             <p>
               اگه مطمئن نیستی دقیقاً چی نیاز داری، اشکالی نداره! فقط اطلاعات
               تماس‌ت رو وارد کن و یه توضیح کوچیک درباره مشکلت یا سوالت برامون
@@ -15,26 +18,29 @@ function page() {
               باهات تماس می‌گیرن و کمکت می‌کنن بهترین تصمیم رو بگیری.
             </p>
 
-            <div className={styles["info"]}>
+            <div className={styles.info}>
+              <a href="mailto:takshoppp@gmail.com">
+                <FiMail aria-hidden="true" />
+                <span dir="ltr">takshoppp@gmail.com</span>
+              </a>
+
               <div>
-                <img src="./svgs/gmail.svg" alt="" />
-                takshoppp@gmail.com
+                <FiMapPin aria-hidden="true" />
+                <span>تهران - ولیعصر - پلاک 188</span>
               </div>
-              <div>
-                <img src="./svgs/location-icon.svg" alt="" />
-                تهران - ولیعصر - پلاک 188
-              </div>
-              <div>
-                <img src="./svgs/phone-icon.svg" alt="" />
-                021-12345678
-              </div>
+
+              <a href="tel:+982112345678">
+                <FiPhone aria-hidden="true" />
+                <span dir="ltr">021-12345678</span>
+              </a>
             </div>
           </div>
+
           <Form />
-        </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
 
-export default page;
+export default Page;

@@ -24,7 +24,7 @@ function OfferSwiperWrapper({ product }) {
         1200: { slidesPerView: 5, spaceBetween: 10 },
       }}
       autoplay={{
-        delay: 2000,
+        delay: 200000,
         disableOnInteraction: false,
       }}
     >

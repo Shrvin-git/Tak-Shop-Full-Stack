@@ -22,7 +22,7 @@ function BlogPosts({ articles }) {
           data={articles}
           renderComponent={BlogBox}
           loop={false}
-          autoplay={{ delay: 2500 }}
+          autoplay={{ delay: 500000 }}
           customBreakpoints={{
             300: { slidesPerView: 2, spaceBetween: 10 },
             500: { slidesPerView: 3, spaceBetween: 10 },

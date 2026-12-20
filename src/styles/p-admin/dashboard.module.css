@@ -1,89 +1,92 @@
-/* ========== Layout ========== */
 .admin-page {
-  margin-right: 260px;
-  margin-top: 110px;
+  margin-right: 26rem;
+  margin-top: 11rem;
   min-height: 100vh;
 }
 
 .admin-page__content {
-  /* padding: 20px; */
   position: relative;
 }
 
-.pagination_wrapper {
-}
-
 .dashboard-grid {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4rem;
 }
 
-/* ========== Sections ========== */
 .admin-section {
-  margin-bottom: 2rem;
+  margin-bottom: 3.2rem;
 }
 
 .admin-section--info {
-  display: flex;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.4rem;
 }
 
 .admin-section--grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4rem;
 }
 
 .admin-section--orders {
-  margin-top: 3rem;
-  padding: 1.2rem 1.6rem;
+  margin-top: 3.2rem;
+  padding: 2.4rem;
   background-color: var(--bg-color-dashboard);
-  border-radius: 0.4rem;
-  box-shadow: 0px 0px 10px 0px #00000026;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.6rem;
+  box-shadow: 0 0.8rem 2.4rem var(--box-shadow);
 }
 
 .admin-section--orders h3 {
-  margin-bottom: 2rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--txt-color3);
+  margin-bottom: 2.4rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--border-color-dashboard);
+  font-size: 1.8rem;
+  line-height: 2.8rem;
+  font-weight: 700;
+  color: var(--txt-color3);
 }
 
-/* ========== Filter Bar ========== */
 .filter-bar {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-bottom: 1.6rem;
 }
 
 .filter-bar__icon {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: #737373;
+  gap: 0.8rem;
+  color: var(--txt-color2);
 }
 
 .filter-bar__item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.8rem;
 }
 
-/* ========== Status ========== */
 .status {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 4px 8px;
-  border-radius: 2.4rem;
-  font-size: 12px;
+  gap: 0.8rem;
   width: fit-content;
+  padding: 0.4rem 1.6rem;
+  border-radius: 999rem;
+  font-size: 1.2rem;
+  line-height: 2rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .status svg {
   width: 1.6rem;
   height: 1.6rem;
+  stroke-width: 1.8;
 }
 
 .status--processing {
@@ -101,14 +104,54 @@
   color: #ff0000;
 }
 
-/* ========== Utilities ========== */
 .flex-sm {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.8rem;
 }
 
 .thumbnail {
-  width: 3rem;
-  height: 3rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 0.8rem;
+  object-fit: cover;
+}
+
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-section--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 992px) {
+  .admin-page {
+    margin-right: 0;
+    margin-top: 1Rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin-section {
+    margin-bottom: 2.4rem;
+  }
+
+  .admin-section--info {
+    gap: 1.6rem;
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid,
+  .admin-section--grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+
+  .admin-section--orders {
+    margin-top: 2.4rem;
+    padding: 1.6rem;
+  }
 }

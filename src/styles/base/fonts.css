@@ -16,3 +16,10 @@
   src: url("/fonts/YekanBakh-Bold.ttf") format("truetype");
   font-display: swap;
 }
+
+
+@font-face {
+  font-family: "vazirmatn";
+  src: url("../../../public/fonts/Vazirmatn/static/Vazirmatn-Regular.ttf") format("truetype");
+  font-display: swap;
+}

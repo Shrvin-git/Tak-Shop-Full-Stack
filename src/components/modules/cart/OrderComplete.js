@@ -1,148 +1,181 @@
-"use client";
-import { useEffect } from "react";
-import styles from "./order-complete.module.css";
+import Link from "next/link";
 import {
   FaCheckCircle,
   FaMapMarkerAlt,
   FaMoneyBillWave,
   FaClipboardList,
-  FaBox,
 } from "react-icons/fa";
+import styles from "./order-complete.module.css";
+
+const formatPrice = (value) =>
+  Math.max(0, Number(value) || 0).toLocaleString("fa-IR");
+const paymentLabels = {
+  online: "پرداخت آنلاین",
+  cod: "پرداخت در محل",
+  card: "کارت به کارت",
+};
 
 export default function OrderComplete({ order }) {
+  if (!order || typeof order !== "object") {
+    return (
+      <section className={styles.wrapper}>
+        <div className={styles.card}>
+          <h2>سفارش ثبت شده است</h2>
+          <p>
+            اطلاعات جزئیات سفارش در دسترس نیست. برای پیگیری سفارش وارد حساب
+            کاربری خود شوید.
+          </p>
+          <Link href="/" className={styles.backButton}>
+            بازگشت به فروشگاه
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
-  if (!order) return null;
+  const items = Array.isArray(order.items) ? order.items : [];
+  const shippingAddress = order.shippingAddress || {};
+  const user = order.user || {};
+  const orderId = String(order._id || order.id || "");
+  const createdAt = order.createdAt ? new Date(order.createdAt) : null;
+  const validDate = createdAt && !Number.isNaN(createdAt.getTime());
+  const recipient =
+    [user.firstName, user.lastName].filter(Boolean).join(" ") ||
+    shippingAddress.name ||
+    "—";
 
   return (
-    <div className={styles.wrapper}>
-      {/* پیام موفقیت */}
+    <section className={styles.wrapper}>
       <div className={styles.successBox}>
-        <FaCheckCircle className={styles.successIcon} />
+        <FaCheckCircle className={styles.successIcon} aria-hidden="true" />
         <h2>سفارش با موفقیت ثبت شد</h2>
-        <p>از خرید شما متشکریم. جزئیات سفارش شما به شرح زیر است:</p>
+        <p>از خرید شما متشکریم. جزئیات سفارش شما در ادامه آمده است.</p>
       </div>
 
       <div className={styles.grid}>
-        {/* ستون چپ */}
-        <div className={styles.leftCol}>
-          {/* خلاصه سفارش */}
-          <div className={styles.card}>
+        <div className={styles.column}>
+          <section className={styles.card}>
             <div className={styles.cardHeader}>
               <FaClipboardList />
               <h3>خلاصه سفارش</h3>
             </div>
-
             <div className={styles.row}>
-              <span>شماره سفارش:</span>
-              <strong>#{order._id.slice(-6)}</strong>
+              <span>شماره سفارش</span>
+              <strong>#{orderId ? orderId.slice(-6) : "—"}</strong>
             </div>
-
             <div className={styles.row}>
-              <span>تاریخ ثبت:</span>
+              <span>تاریخ ثبت</span>
               <strong>
-                {new Date(order.createdAt).toLocaleDateString("fa-IR", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
+                {validDate
+                  ? createdAt.toLocaleDateString("fa-IR", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })
+                  : "—"}
               </strong>
             </div>
-
-            <div>
-              {order.items.map((item) => (
-                <div key={item._id} className={styles.row}>
-                  <span>
-                    {item.product.title} (x{item.count})
-                  </span>
-                  <strong>{item.product.price.toLocaleString()} تومان</strong>
-                </div>
-              ))}
+            <div className={styles.orderItems}>
+              {items.map((item, index) => {
+                const product = item.product || {};
+                const itemId = item._id || product._id || product.id || index;
+                const title = product.title || product.name || "محصول";
+                const unitPrice = Number(product.price ?? item.price) || 0;
+                return (
+                  <div className={styles.row} key={itemId}>
+                    <span>
+                      {title} × {Number(item.count) || 1}
+                    </span>
+                    <strong>
+                      {formatPrice(unitPrice * (Number(item.count) || 1))} تومان
+                    </strong>
+                  </div>
+                );
+              })}
             </div>
-
             <div className={styles.row}>
-              <span>مبلغ پرداختی نهایی:</span>
-              <strong style={{ color: "var(--primary-color)" }}>
-                {order.payable.toLocaleString()} تومان
+              <span>مبلغ پرداختی نهایی</span>
+              <strong className={styles.finalPrice}>
+                {formatPrice(order.payable)} تومان
               </strong>
             </div>
-
             <div className={styles.row}>
-              <span>وضعیت پرداخت:</span>
-              <strong className={styles.successText}>
+              <span>وضعیت پرداخت</span>
+              <strong
+                className={
+                  order.status === "paid"
+                    ? styles.successText
+                    : styles.pendingText
+                }
+              >
                 {order.status === "paid" ? "پرداخت موفق" : "در انتظار پرداخت"}
               </strong>
             </div>
-          </div>
+          </section>
 
-          {/* جزئیات پرداخت */}
-          <div className={styles.card}>
+          <section className={styles.card}>
             <div className={styles.cardHeader}>
               <FaMoneyBillWave />
               <h3>جزئیات پرداخت</h3>
             </div>
-
             <div className={styles.row}>
-              <span>روش پرداخت:</span>
+              <span>روش پرداخت</span>
               <strong>
-                {order.paymentMethod === "online"
-                  ? "پرداخت آنلاین"
-                  : order.paymentMethod}
+                {paymentLabels[order.paymentMethod] ||
+                  order.paymentMethod ||
+                  "—"}
               </strong>
             </div>
             <div className={styles.row}>
-              <span>کد پیگیری دیتابیس:</span>
-              <small>{order._id}</small>
+              <span>شناسه سفارش</span>
+              <strong className={styles.orderCode}>{orderId || "—"}</strong>
             </div>
-          </div>
+          </section>
         </div>
 
-        {/* ستون راست */}
-        <div className={styles.rightCol}>
-          <div className={styles.card}>
+        <div className={styles.column}>
+          <section className={styles.card}>
             <div className={styles.cardHeader}>
               <FaMapMarkerAlt />
               <h3>آدرس و ارسال</h3>
             </div>
-
             <div className={styles.row}>
-              <span>تحویل گیرنده:</span>
-              <strong>
-                {order.user.firstName} {order.user.lastName}
-              </strong>
+              <span>تحویل‌گیرنده</span>
+              <strong>{recipient}</strong>
             </div>
-
             <div className={styles.row}>
-              <span>شماره تماس:</span>
-              <strong>{order.shippingAddress.phone}</strong>
+              <span>شماره تماس</span>
+              <strong>{shippingAddress.phone || "—"}</strong>
             </div>
-
             <div className={styles.addressBox}>
-              <span>آدرس:</span>
-              <p>{order.shippingAddress.address}</p>
+              <span>نشانی</span>
+              <p>
+                {[
+                  shippingAddress.province,
+                  shippingAddress.city,
+                  shippingAddress.address,
+                ]
+                  .filter(Boolean)
+                  .join("، ") || "—"}
+              </p>
             </div>
-
             <div className={styles.row}>
-              <span>کد پستی:</span>
-              <strong>{order.shippingAddress.postalCode}</strong>
+              <span>کد پستی</span>
+              <strong>{shippingAddress.postalCode || "—"}</strong>
             </div>
-
             <div className={styles.row}>
-              <span>هزینه ارسال:</span>
-              <strong>{order.shipping.toLocaleString()} تومان</strong>
+              <span>هزینه ارسال</span>
+              <strong>{formatPrice(order.shipping)} تومان</strong>
             </div>
-          </div>
+          </section>
         </div>
       </div>
 
-      {/* CTA */}
       <div className={styles.actions}>
-        <button
-          className={styles.backBtn}
-          onClick={() => (window.location.href = "/")}
-        >
+        <Link href="/" className={styles.backButton}>
           بازگشت به فروشگاه
-        </button>
+        </Link>
       </div>
-    </div>
+    </section>
   );
 }

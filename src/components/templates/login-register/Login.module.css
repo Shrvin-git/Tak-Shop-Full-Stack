@@ -1,338 +1,321 @@
+
 .wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-height: 100vh;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  font-family: yekan;
-
-  background-image: url("../../../../public//images/ChatGPT\ Image\ ۱۶\ خرداد\ ۱۴۰۵،\ ۱۲_۰۶_۰۳.png");
-  background-size: cover;
+  min-height: 100svh;
+  padding: 4rem 1.5rem;
+  overflow: hidden;
+  background-image: url("/images/ChatGPT Image ۱۶ خرداد ۱۴۰۵، ۱۲_۰۶_۰۳.png");
   background-position: center;
   background-repeat: no-repeat;
-
-  position: relative;
+  background-size: cover;
+  font-family: yekan, sans-serif;
 }
 
-.logo-name {
-  color: #fff;
-  font-size: 42px;
-  font-weight: 700;
-}
-
-.logo-name a {
-  font-size: 4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  color: var(--main-color);
-}
-
-.logo-name a img {
-  width: 4rem;
-  height: 4rem;
-}
-
-.login-row {
-  color: white;
-
-  margin-bottom: 35px;
-
-  display: flex;
-  align-items: center;
-  gap: 6px;
-
-  font-size: 17px;
-}
-
-.login-btn {
-  border: none;
-  background: transparent;
-
-  color: #e8c8b4;
-
-  cursor: pointer;
-
-  font-family: yekan;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.wrapper::before {
-  content: "";
-
+.overlayLayer {
   position: absolute;
   inset: 0;
-
-  background: rgba(17, 23, 33, 0.45);
-  backdrop-filter: blur(2px);
+  background-color: rgba(17, 23, 33, 0.58);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 
-.overlay {
-  width: 430px;
+.loginCard {
   position: relative;
-  z-index: 2;
-  padding: 2rem 4rem;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-
-  animation: fadeUp 0.8s ease;
-}
-
-.loginNumber {
-  color: #fff;
-
-  font-size: 42px;
-  font-weight: 700;
-  margin-top: 0.6rem;
-  margin-bottom: 35px;
-
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-}
-
-.loginNumber span {
-  font-weight: 800;
-}
-
-.title {
-  color: white;
-
-  font-size: 28px;
-  font-weight: 400;
-
-  margin-bottom: 40px;
-}
-
-.overlay form {
   width: 100%;
+  max-width: 43rem;
+  padding: 3.2rem 3.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.6rem;
+  background-color: rgba(20, 24, 34, 0.58);
+  box-shadow: 0 1.6rem 4.8rem rgba(0, 0, 0, 0.22);
+  -webkit-backdrop-filter: blur(1.6rem);
+  backdrop-filter: blur(1.6rem);
+  animation: fadeUp 400ms ease both;
 }
 
-.inputWrapper {
-  position: relative;
-  margin-bottom: 15px;
-}
-
-.inputWrapper input {
-  width: 100%;
-  height: 54px;
-
-  border: none;
-  outline: none;
-
-  border-radius: 40px;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  backdrop-filter: blur(10px);
-
-  padding: 0 55px 0 22px;
-
-  color: white;
-
-  font-family: yekan;
-  font-size: 16px;
-
-  transition: all 0.3s ease;
-}
-
-.inputWrapper input::placeholder {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.inputWrapper input:focus {
-  background: rgba(255, 255, 255, 0.12);
-
-  box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.15),
-    0 15px 40px rgba(0, 0, 0, 0.15);
-}
-
-.eye {
-  position: absolute;
+.logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  left: 18px;
-  top: 50%;
+  gap: 0.8rem;
+  color: var(--main-color);
+  font-size: 3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
 
-  transform: translateY(-50%);
+.logo img {
+  display: block;
+  width: 3.6rem;
+  height: 3.6rem;
+  object-fit: contain;
+}
 
-  border: none;
+.loginHeading {
+  margin-top: 2.4rem;
+  text-align: center;
+}
+
+.loginHeading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.loginHeading p {
+  margin: 0.8rem 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
+
+.registerPrompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 2.4rem 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.3rem;
+}
+
+.registerButton {
+  padding: 0;
+  border: 0;
   background: transparent;
-
-  color: white;
-
-  cursor: pointer;
-
-  font-size: 18px;
-}
-
-/* برای حذف رنگ آبی پس‌زمینه در حالت تکمیل خودکار (Autofill) */
-.inputWrapper input:-webkit-autofill,
-.inputWrapper input:-webkit-autofill:hover,
-.inputWrapper input:-webkit-autofill:focus,
-.inputWrapper input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #ffffff14 inset !important;
-  -webkit-text-fill-color: white !important;
-  transition: background-color 5000s ease-in-out 0s;
-}
-
-/* .inputWrapper input:focus {
-  outline: none !important;
-  background-color: #ffffff14 !important; 
-  box-shadow: none !important;
-} */
-
-.signInBtn {
-  width: 100%;
-  height: 58px;
-
-  border: none;
-  border-radius: 40px;
-
-  margin-top: 18px;
-
-  cursor: pointer;
-
-  background: #e8c8b4;
-
-  color: #373737;
-
-  font-family: yekan;
-  font-size: 18px;
+  color: #e8c8b4;
+  font-family: inherit;
+  font-size: inherit;
   font-weight: 700;
-
-  transition: all 0.35s ease;
-
-  position: relative;
-  overflow: hidden;
+  cursor: pointer;
 }
 
-.signInBtn::before {
-  content: "";
-
-  position: absolute;
-
-  top: 0;
-  left: -100%;
-
+.loginForm {
   width: 100%;
-  height: 100%;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.45),
-    transparent
-  );
-
-  transition: 0.8s;
 }
 
-.signInBtn:hover::before {
-  left: 100%;
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
 }
 
-.signInBtn:hover {
-  transform: translateY(-2px);
+.inputGroup label {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
 }
 
-.actions {
-  margin-top: 18px;
+.inputGroup input {
+  width: 100%;
+  height: 5rem;
+  padding: 0 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.8rem;
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.4rem;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
 
+.inputGroup input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.inputGroup input:focus {
+  border-color: #e8c8b4;
+  background-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 0.3rem rgba(232, 200, 180, 0.12);
+}
+
+.passwordWrapper {
+  position: relative;
+}
+
+.passwordWrapper input {
+  padding-left: 4.8rem;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  left: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.inputGroup input:-webkit-autofill,
+.inputGroup input:-webkit-autofill:hover,
+.inputGroup input:-webkit-autofill:focus,
+.inputGroup input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #30333d inset;
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+}
+
+.formOptions {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.8rem;
 }
 
 .remember {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-
-  color: white;
-
-  font-size: 14px;
+  gap: 0.7rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.2rem;
+  cursor: pointer;
 }
 
 .remember input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
   accent-color: #e8c8b4;
+  cursor: pointer;
 }
 
-.forgot {
+.forgotButton {
+  padding: 0;
+  border: 0;
   background: transparent;
-  border: none;
-
-  color: white;
-
+  color: #e8c8b4;
+  font-family: inherit;
+  font-size: 1.2rem;
   cursor: pointer;
+}
 
-  font-family: yekan;
-  font-size: 14px;
+.submitButton {
+  position: relative;
+  width: 100%;
+  min-height: 5rem;
+  margin-top: 2.4rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.8rem;
+  background-color: #e8c8b4;
+  color: #373737;
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-0.2rem);
+  box-shadow: 0 0.8rem 1.8rem rgba(0, 0, 0, 0.18);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .divider {
   display: flex;
   align-items: center;
-
-  gap: 12px;
-
-  margin: 35px 0 20px;
+  gap: 1.2rem;
+  margin: 2.4rem 0 1.6rem;
 }
 
 .divider span {
   flex: 1;
   height: 1px;
-
-  background: rgba(255, 255, 255, 0.45);
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
 .divider p {
-  color: white;
-  font-size: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.2rem;
 }
 
-.socials {
+.socialButtons {
   display: flex;
-  gap: 10px;
+  gap: 0.8rem;
 }
 
-.socials button {
+.socialButtons button {
   flex: 1;
-
-  height: 38px;
-
-  border-radius: 4px;
-  border: none;
-
-  background: #ffffff;
-
+  min-width: 0;
+  min-height: 4rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.8rem;
+  background-color: rgba(255, 255, 255, 0.94);
   color: #333;
-
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
   cursor: pointer;
-
-  font-family: yekan;
-  font-size: 15px;
-
-  transition: all 0.3s ease;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
 }
 
-.socials button:hover {
-  transform: translateY(-2px);
+.socialButtons button:hover:not(:disabled) {
+  transform: translateY(-0.2rem);
+  background-color: #fff;
+}
+
+.socialButtons button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.registerButton:focus-visible,
+.forgotButton:focus-visible,
+.passwordToggle:focus-visible,
+.submitButton:focus-visible,
+.socialButtons button:focus-visible {
+  outline: 0.2rem solid #fff;
+  outline-offset: 0.3rem;
 }
 
 .shake {
-  animation: shake 0.4s ease;
+  animation: shake 400ms ease;
 }
 
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(2rem);
   }
 
   to {
@@ -342,47 +325,95 @@
 }
 
 @keyframes shake {
-  0% {
-    transform: translateX(0);
-  }
-
-  20% {
-    transform: translateX(-10px);
-  }
-
-  40% {
-    transform: translateX(10px);
-  }
-
-  60% {
-    transform: translateX(-8px);
-  }
-
-  80% {
-    transform: translateX(8px);
-  }
-
+  0%,
   100% {
     transform: translateX(0);
   }
+
+  25% {
+    transform: translateX(-0.6rem);
+  }
+
+  50% {
+    transform: translateX(0.6rem);
+  }
+
+  75% {
+    transform: translateX(-0.4rem);
+  }
 }
 
-@media (max-width: 768px) {
-  .overlay {
-    width: calc(100% - 40px);
+@media (max-width: 576px) {
+  .wrapper {
+    padding: 2.4rem 1.6rem;
   }
 
-  .loginNumber {
-    font-size: 32px;
-    margin-bottom: 45px;
+  .loginCard {
+    max-width: 42rem;
+    padding: 2.8rem 2rem;
   }
 
-  .title {
-    font-size: 22px;
+  .logo {
+    font-size: 2.6rem;
   }
 
-  .actions {
-    flex-direction: column;
-    gap: 12px;
+  .logo img {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .loginHeading {
+    margin-top: 2rem;
+  }
+
+  .loginHeading h1 {
+    font-size: 2.2rem;
+  }
+
+  .registerPrompt {
+    margin: 2rem 0;
+    font-size: 1.2rem;
+  }
+
+  .formOptions {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 400px) {
+  .loginCard {
+    padding: 2.4rem 1.6rem;
+  }
+
+  .loginHeading h1 {
+    font-size: 2rem;
+  }
+
+  .inputGroup input {
+    height: 4.8rem;
+    font-size: 1.3rem;
+  }
+
+  .remember,
+  .forgotButton {
+    font-size: 1.1rem;
+  }
+
+  .submitButton {
+    min-height: 4.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loginCard,
+  .inputGroup input,
+  .submitButton,
+  .socialButtons button {
+    animation: none;
+    transition: none;
+  }
+
+  .shake {
+    animation: none;
   }
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -8,7 +9,7 @@ import {
   FiRefreshCw,
   FiSend,
   FiArrowLeft,
-  FiCheckCircle, // برای آیکون بستن تیکت
+  FiCheckCircle,
 } from "react-icons/fi";
 import styles from "./TicketDetails.module.css";
 
@@ -92,7 +93,6 @@ export default function TicketDetails({ setIsPageActive, ticketId }) {
     }
   };
 
-  // تابع جدید برای بستن تیکت توسط ادمین
   const handleCloseTicket = async () => {
     if (!confirm("آیا از بستن این تیکت اطمینان دارید؟")) return;
     try {
@@ -105,36 +105,47 @@ export default function TicketDetails({ setIsPageActive, ticketId }) {
     }
   };
 
-  if (loading) return <p>در حال بارگذاری...</p>;
-  if (!ticket) return <p>تیکت یافت نشد.</p>;
+  if (loading) {
+    return <p className={styles.loadingState}>در حال بارگذاری...</p>;
+  }
+
+  if (!ticket) {
+    return <p className={styles.errorState}>تیکت یافت نشد.</p>;
+  }
 
   return (
     <section className={styles.ticketDetails}>
       <div className={styles.header}>
-        <div>
-          <h2 className={styles.title}>مدیریت تیکت: {ticket.title}</h2>
+        <div className={styles.headerInfo}>
+          <span className={styles.eyebrow}>مرکز پشتیبانی</span>
+
+          <h2 className={styles.title}>
+            مدیریت تیکت: {ticket.title}
+          </h2>
+
           <p className={styles.subtitle}>
-            کاربر فرستنده: <strong>{ticket.user?.name || "نامشخص"}</strong>
+            کاربر فرستنده:
+            <strong>{ticket.user?.name || "نامشخص"}</strong>
           </p>
         </div>
 
         <div className={styles.headerActions}>
-          {/* دکمه بستن تیکت که به نسخه ادمین اضافه شد */}
           {ticket.status !== "closed" && (
             <button
+              type="button"
               onClick={handleCloseTicket}
-              className={styles.backBtn}
-              style={{
-                backgroundColor: "#ef4444",
-                color: "white",
-                marginLeft: "10px",
-              }}
+              className={styles.closeBtn}
             >
               بستن تیکت
               <FiCheckCircle />
             </button>
           )}
-          <button onClick={() => setIsPageActive(1)} className={styles.backBtn}>
+
+          <button
+            type="button"
+            onClick={() => setIsPageActive(1)}
+            className={styles.backBtn}
+          >
             بازگشت
             <FiArrowLeft />
           </button>
@@ -147,11 +158,13 @@ export default function TicketDetails({ setIsPageActive, ticketId }) {
           <span>شناسه:</span>
           <strong>{ticket._id.slice(-6)}</strong>
         </div>
+
         <div className={styles.infoItem}>
           <FiFolder />
           <span>دپارتمان:</span>
           <strong>{ticket.department?.title || "-"}</strong>
         </div>
+
         <div className={styles.infoItem}>
           <FiClock />
           <span>ثبت:</span>
@@ -159,6 +172,7 @@ export default function TicketDetails({ setIsPageActive, ticketId }) {
             {new Date(ticket.createdAt).toLocaleDateString("fa-IR")}
           </strong>
         </div>
+
         <div className={styles.infoItem}>
           <FiRefreshCw />
           <span>وضعیت:</span>
@@ -171,40 +185,63 @@ export default function TicketDetails({ setIsPageActive, ticketId }) {
       </div>
 
       <div className={styles.conversation}>
-        {messages.map((msg) => {
-          const isAdminMsg = msg.senderType === "admin";
+        <div className={styles.conversationHeader}>
+          <div>
+            <h3 className={styles.conversationTitle}>گفت‌وگوی تیکت</h3>
+            <p className={styles.conversationSubtitle}>
+              تاریخچه پیام‌های ارسال‌شده در این تیکت
+            </p>
+          </div>
 
-          return (
-            <div
-              key={msg._id}
-              className={`${styles.messageRow} ${
-                isAdminMsg ? styles.userRow : styles.adminRow
-              }`}
-            >
+          <span className={styles.messageCount}>
+            {messages.length} پیام
+          </span>
+        </div>
+
+        <div className={styles.messagesList}>
+          {messages.map((msg) => {
+            const isAdminMsg = msg.senderType === "admin";
+
+            return (
               <div
-                className={`${styles.messageBubble} ${
-                  isAdminMsg ? styles.userBubble : styles.adminBubble
+                key={msg._id}
+                className={`${styles.messageRow} ${
+                  isAdminMsg ? styles.userRow : styles.adminRow
                 }`}
               >
-                <div className={styles.messageHeader}>
-                  <strong>
-                    {isAdminMsg ? "شما (پشتیبان)" : ticket.user?.name}
-                  </strong>
-                  <span>{formatDateTime(msg.createdAt)}</span>
+                <div
+                  className={`${styles.messageBubble} ${
+                    isAdminMsg ? styles.userBubble : styles.adminBubble
+                  }`}
+                >
+                  <div className={styles.messageHeader}>
+                    <strong>
+                      {isAdminMsg ? "شما (پشتیبان)" : ticket.user?.name}
+                    </strong>
+
+                    <span>{formatDateTime(msg.createdAt)}</span>
+                  </div>
+
+                  <p className={styles.messageText}>{msg.body}</p>
                 </div>
-                <p className={styles.messageText}>{msg.body}</p>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
 
         {ticket.status === "closed" ? (
           <div className={styles.closedNotice}>
-            این تیکت بسته شده و امکان ارسال پیام جدید وجود ندارد.
+            <FiCheckCircle />
+            <span>
+              این تیکت بسته شده و امکان ارسال پیام جدید وجود ندارد.
+            </span>
           </div>
         ) : (
           <div className={styles.replyInlineBox}>
-            <label className={styles.replyLabel}>پاسخ مدیریت به کاربر</label>
+            <div className={styles.replyHeading}>
+              <h3 className={styles.replyLabel}>پاسخ مدیریت به کاربر</h3>
+              <span>پیام شما برای کاربر ارسال خواهد شد.</span>
+            </div>
 
             <textarea
               className={styles.textarea}
@@ -216,6 +253,7 @@ export default function TicketDetails({ setIsPageActive, ticketId }) {
 
             <div className={styles.replyActions}>
               <button
+                type="button"
                 className={styles.sendBtn}
                 onClick={handleSubmitReply}
                 disabled={submitting || !replyBody.trim()}

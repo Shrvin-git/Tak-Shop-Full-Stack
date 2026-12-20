@@ -1,286 +1,331 @@
-.main {
-  /* margin-top: 10rem; */
-  padding-top: 6rem;
-}
-
 .profile-sidebar {
-  background-color: var(--bg-color);
-  padding: 3.3rem 2.5rem;
-  width: 32rem;
-  border-radius: 1.6rem;
-  align-self: flex-start;
-}
-.avatar-wrapper {
-  position: relative;
-  width: 10rem;
-  height: 10rem;
-  margin: auto;
-}
-.profile-sidebar-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 13rem;
-  border-radius: 16px;
-  background-color: var(--main-color);
-}
-
-.profile-sidebar_header {
-  display: flex;
-  align-items: start;
-  justify-content: center;
-  position: relative;
-}
-
-.profile-sidebar_header-img {
-  width: 100%;
-  height: 100%;
-  border-radius: 100%;
-  overflow: hidden;
-  border: 6px solid var(--border-profile);
-}
-
-.profile-sidebar_header-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* بهترین کیفیت داخل دایره */
-  object-position: center; /* عکس دقیقاً از مرکز کراپ می‌شود */
-  image-rendering: auto; /* جلوگیری از افت کیفیت */
-}
-
-.profile-sidebar-items-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  margin-top: 2rem;
+  flex: 0 0 28rem;
+  width: 28rem;
+  min-width: 0;
+  align-self: flex-start;
+  padding: 1rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.6rem;
+  background-color: var(--bg-color-dashboard);
+  box-shadow: 0 0.8rem 2.4rem var(--box-shadow);
 }
-.change_profile {
-  position: absolute;
-  right: -5px;
-  bottom: -5px;
-  width: 3.2rem;
-  height: 3.2rem;
-  background-color: white; /* یا رنگ برند */
-  border-radius: 35%;
-  padding: 5px;
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.6rem 1rem 2.4rem;
+  border-bottom: 1px solid var(--border-color-dashboard);
+}
+
+.sidebarCloseBtn {
+  display: none;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 9.6rem;
+  height: 9.6rem;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 0.4rem solid var(--bg-color-violet);
+  border-radius: 50%;
+  background-color: var(--bg-color-dashboard2);
+}
+
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(0.4rem);
+  backdrop-filter: blur(0.4rem);
+  z-index: 1001;
   cursor: pointer;
 }
-.profile-sidebar-item {
+
+.change-profile {
+  position: absolute;
+  right: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
-  color: var(--txt-color3);
-  gap: 1rem;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 16px;
-  transition: all 0.2s ease;
-}
-
-.profile-sidebar-item svg path {
-}
-
-.profile-sidebar-item.item-active::after {
-  content: "";
-  position: absolute;
-  right: -2.4rem;
-  top: 0;
-  width: 5px;
-  height: 5rem;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 0.3rem solid var(--bg-color-dashboard);
+  border-radius: 50%;
   background-color: var(--main-color);
-  border-radius: 10px 0 0 10px;
-  bottom: 0;
-  margin: auto;
-  transition: all 0.2s ease;
+  color: var(--bg-color-dashboard);
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
 }
 
-.item-active {
-  position: relative;
-  color: var(--main-color);
-  font-size: 2rem;
-}
-.profile-sidebar-item:last-child {
-  color: #df0f0f !important;
-}
-.logout-account {
-  color: #df0f0f !important;
+.change-profile svg {
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
-/* *================================= user panel header===================================== * */
-.user-panel {
-  display: none;
+.change-profile:hover {
+  background-color: var(--timer-color);
 }
 
-.user-panel-container {
-  width: 72%;
+.profile-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.user-panel-header {
-  margin-bottom: 3.5rem;
+.profile-user-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--txt-color3);
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.flash-back {
-  display: none;
+
+.profile-user-caption {
+  color: var(--txt-color2);
+  font-size: 1.2rem;
 }
-.user-panel-header-title {
+
+.profile-sidebar-nav {
+  padding-top: 2.4rem;
+}
+
+.menu-title {
+  display: block;
+  margin-bottom: 1.6rem;
+  color: var(--txt-color2);
+  font-size: 1.2rem;
   font-weight: 600;
-  font-size: 22px;
 }
 
-.user-panel-header-desc {
-  font-weight: 400;
-  font-size: 14px;
-  margin-top: 1rem;
+.profile-sidebar-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.section-content {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: all 0.3s ease-in-out;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-}
-
-.section-content.active {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+.profile-sidebar-item {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 3.6rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 0.5rem;
+  color: var(--txt-color3);
+  font-size: 1.35rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out;
 }
 
 .profile-sidebar-item svg {
-  width: 24px;
-  height: 24px;
-  color: #a3a3a3;
-  transition: all 0.3s ease;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  color: var(--txt-color2);
+  stroke-width: 1.8;
+  transition: color 150ms ease-out;
 }
 
-.profile-sidebar-item.item-active svg {
-  color: #831fc1;
-  /* وقتی فعال شد */
+.profile-sidebar-item:hover {
+  background-color: var(--table-hover);
+  color: var(--main-color);
 }
 
-/* ? Media Queries ================================================================ */
-
-@media (min-width: 1400px) {
-  .container {
-    width: 1250px;
-  }
+.profile-sidebar-item:hover svg {
+  color: var(--main-color);
 }
 
-/* =========================================================================================== */
-@media screen and (max-width: 1400px) {
+.item-active {
+  background-color: var(--bg-color-violet);
+  color: var(--main-color);
+  font-weight: 700;
 }
 
-/* =========================================================================================== */
-@media screen and (max-width: 1200px) {
+.item-active svg {
+  color: var(--main-color);
 }
 
-/* =========================================================================================== */
-@media screen and (max-width: 992px) {
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+  min-height: 4.8rem;
+  margin-top: 1rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1rem;
+  background-color: var(--bg-color-dashboard);
+  color: var(--unpaid);
+  font-family: var(--primary-font);
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: right;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+.logout-btn svg {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+}
+
+.logout-btn:hover {
+  border-color: var(--unpaid);
+  background-color: var(--table-tr-reject);
+}
+
+.profile-sidebar-item:focus-visible,
+.logout-btn:focus-visible,
+.change-profile:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1200px) {
   .profile-sidebar {
-    width: 35%;
-  }
-
-  .profile-sidebar-top {
-    height: 10rem;
-  }
-
-  .profile-sidebar_header {
-    height: 13rem;
-  }
-
-  .profile-sidebar-items-wrapper {
-    gap: 1.2rem;
-  }
-
-  .item-active {
-    font-size: 1.8rem !important;
+    flex-basis: 25rem;
+    width: 25rem;
+    padding: 1.6rem;
   }
 
   .profile-sidebar-item {
-    font-size: 1.4rem;
-  }
-
-  .profile-sidebar_header-img {
-    width: 8rem;
-    height: 8rem;
-    /* bottom: 5rem; */
+    gap: 1rem;
+    padding: 1.2rem;
+    font-size: 1.25rem;
   }
 }
 
-/* =========================================================================================== */
-@media screen and (max-width: 768px) {
-  .main {
-    padding-top: 2rem;
-  }
-
-  .profile-sidebar {
-    width: 100%;
-  }
-
-  .user-panel-container {
-    width: 0;
-  }
-
-  .profile-content-wrapper {
-    gap: 0 !important;
-  }
-
-  .user-panel {
-    display: none !important;
-  }
-
-  .user-panel-container--open {
-    width: 100%;
-  }
-
-  .user-panel--active {
-    display: block !important;
-  }
-
-  .remove {
-    display: none !important;
-  }
-
-  .profile-sidebar--toggle {
-    display: none;
-  }
-
-  .user-panel-header {
+@media (max-width: 768px) {
+  .sidebarCloseBtn {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
-  .flash-back {
-    display: block;
-    width: 3.6rem;
-    height: 3.6rem;
-    cursor: pointer;
-  }
-
-  .flash-back svg {
+  .sidebarCloseBtn svg {
     width: 100%;
     height: 100%;
   }
 
-  .flash-back svg path {
-    fill: var(--txt-color3);
+  .sidebar-open {
+    right: 0 !important;
+  }
+
+  .profile-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 23rem;
+    right: -23rem;
+    height: 100%;
+    padding: 1.6rem;
+    z-index: 10000;
+    border-radius: 0;
+  }
+
+  .profile-card {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1.4rem;
+    padding: 0 0 1.6rem;
+  }
+
+  .avatar-wrapper {
+    width: 6rem;
+    height: 6rem;
+    flex-shrink: 0;
+  }
+
+  .profile-avatar {
+    border-width: 0.3rem;
+  }
+
+  .change-profile {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-width: 0.2rem;
+  }
+
+  .change-profile svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .profile-user-info {
+    align-items: flex-start;
+  }
+
+  .profile-sidebar-nav {
+    padding-top: 1.6rem;
+  }
+
+  .menu-title {
+    margin-bottom: 1.2rem;
+  }
+
+  .profile-sidebar-items {
+    gap: 0.8rem;
+  }
+
+  .profile-sidebar-item {
+    min-width: 0;
+    min-height: 4.4rem;
+    padding: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .profile-sidebar-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .logout-btn {
+    margin-top: 1.2rem;
   }
 }
 
-/* =========================================================================================== */
-@media screen and (max-width: 576px) {
+@media (max-width: 400px) {
+  .profile-sidebar-items {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* =========================================================================================== */
-@media screen and (max-width: 470px) {
-}
-
-/* =========================================================================================== */
-@media screen and (max-width: 400px) {
+@media (prefers-reduced-motion: reduce) {
+  .change-profile,
+  .profile-sidebar-item,
+  .profile-sidebar-item svg,
+  .logout-btn {
+    transition: none;
+  }
 }

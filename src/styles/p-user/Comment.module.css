@@ -1,0 +1,120 @@
+
+.comments-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.comments-content {
+  width: 100%;
+  min-width: 0;
+  margin-top: 2.4rem;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.comments-state,
+.comments-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.6rem;
+  width: 100%;
+  min-height: 24rem;
+  padding: 3.2rem 2.4rem;
+  border: 1px solid var(--border-color-dashboard);
+  border-radius: 1.6rem;
+  background-color: var(--bg-color-dashboard);
+  color: var(--txt-color2);
+  text-align: center;
+}
+
+.comments-state {
+  font-size: 1.4rem;
+}
+
+.state-icon,
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 6rem;
+  height: 6rem;
+  flex-shrink: 0;
+  border-radius: 1.8rem;
+  background-color: var(--bg-color-violet);
+  color: var(--main-color);
+}
+
+.state-icon svg,
+.empty-icon svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.comments-state h3,
+.comments-empty h3 {
+  margin: 0;
+  color: var(--txt-color3);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.comments-state p,
+.comments-empty p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--txt-color2);
+  font-size: 1.3rem;
+  line-height: 2.4rem;
+}
+
+.loading-spinner {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--main-color);
+  border-radius: 50%;
+  animation: comments-spin 700ms linear infinite;
+}
+
+@keyframes comments-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .comments-content {
+    margin-top: 1.6rem;
+  }
+
+  .comments-state,
+  .comments-empty {
+    min-height: 20rem;
+    padding: 2.4rem 1.6rem;
+    border-radius: 1.2rem;
+  }
+
+  .comments-state h3,
+  .comments-empty h3 {
+    font-size: 1.4rem;
+  }
+
+  .comments-state p,
+  .comments-empty p {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+}

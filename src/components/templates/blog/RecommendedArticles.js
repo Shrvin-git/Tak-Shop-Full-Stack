@@ -21,9 +21,8 @@ function BloxCardSort({ articles }) {
           <UniversalSlider
             data={lastArticles}
             renderComponent={BlogBox}
-            // اگر خواستی تنظیمات Swiper رو همینجا عوض کنی:
             loop={lastArticles.length > 1}
-            autoplay={{ delay: 2500 }}
+            autoplay={{ delay: 900500 }}
           />
           <ShowAll />
         </div>

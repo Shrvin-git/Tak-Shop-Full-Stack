@@ -3,15 +3,19 @@ import styles from "./MostViewed.module.css";
 import MostVisitedCard from "@/components/modules/blog/MostVisitedCard";
 
 function MostViewed({ articles = [] }) {
-  const mostViewed = [...articles]
-    .sort((a, b) => b.views - a.views)
+  const safeArticles = Array.isArray(articles) ? articles : [];
+
+  const mostViewed = [...safeArticles]
+    .sort((a, b) => Number(b.views || 0) - Number(a.views || 0))
     .slice(0, 4);
+
+  if (mostViewed.length === 0) return null;
 
   return (
     <section className={styles["most-visited-blog"]}>
       <SectionHeader
         title="پربازدیدترین ها"
-        desc="در این سکشن شما میتوانید اخبار و مقالات پربازدید یکماه گذشته رو مشاهده بکنید."
+        desc="در این سکشن شما می‌توانید اخبار و مقالات پربازدید یک ماه گذشته را مشاهده بکنید."
       />
 
       <div className={styles["most-visited-blog-wrapper"]}>

@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   IoDocumentTextOutline,
   IoGridOutline,
@@ -11,50 +12,66 @@ import {
 import styles from "./SearchResultItem.module.css";
 
 const TYPE_CONFIG = {
-  product: { label: "محصول", Icon: IoCubeOutline },
-  article: { label: "مقاله", Icon: IoDocumentTextOutline },
-  category: { label: "دسته‌بندی", Icon: IoGridOutline },
-  brand: { label: "برند", Icon: IoPricetagOutline },
+  product: {
+    label: "محصول",
+    Icon: IoCubeOutline,
+  },
+  article: {
+    label: "مقاله",
+    Icon: IoDocumentTextOutline,
+  },
+  category: {
+    label: "دسته‌بندی",
+    Icon: IoGridOutline,
+  },
+  brand: {
+    label: "برند",
+    Icon: IoPricetagOutline,
+  },
 };
 
-const DEFAULT_CONFIG = { label: "نتیجه", Icon: IoCubeOutline };
+const DEFAULT_CONFIG = {
+  label: "نتیجه",
+  Icon: IoCubeOutline,
+};
 
 export default function SearchResultItem({ item, onSelect }) {
-  const router = useRouter();
   const { label, Icon } = TYPE_CONFIG[item.type] ?? DEFAULT_CONFIG;
 
-  const formattedPrice = item.price
+  const hasPrice =
+    item.price !== null &&
+    item.price !== undefined &&
+    item.price !== "";
+
+  const formattedPrice = hasPrice
     ? typeof item.price === "number"
       ? `${item.price.toLocaleString("fa-IR")} تومان`
       : item.price
     : null;
 
-  // اول modal میبنده، بعد navigate میکنه
-  const handleClick = (e) => {
-    e.preventDefault();
-    onSelect?.();
-    setTimeout(() => {
-      router.push(item.href);
-    }, 50);
-  };
-
   return (
-    <a href={item.href} className={styles.item} onClick={handleClick}>
-      {/* تصویر یا آیکون */}
+    <Link
+      href={item.href}
+      className={styles.item}
+      onClick={onSelect}
+    >
       <div className={`${styles.media} ${styles[item.type] ?? ""}`}>
         {item.image ? (
           <img
             src={item.image}
-            alt={item.title}
+            alt={item.title || ""}
             className={styles.image}
             loading="lazy"
+            decoding="async"
           />
         ) : (
-          <Icon className={styles.fallbackIcon} aria-hidden="true" />
+          <Icon
+            className={styles.fallbackIcon}
+            aria-hidden="true"
+          />
         )}
       </div>
 
-      {/* محتوا */}
       <div className={styles.content}>
         <div className={styles.metaRow}>
           <span
@@ -62,20 +79,24 @@ export default function SearchResultItem({ item, onSelect }) {
           >
             {label}
           </span>
+
           {formattedPrice && (
-            <span className={styles.price}>{formattedPrice}</span>
+            <span className={styles.price}>
+              {formattedPrice}
+            </span>
           )}
         </div>
 
         <h3 className={styles.title}>{item.title}</h3>
 
-        {item.subtitle && <p className={styles.subtitle}>{item.subtitle}</p>}
+        {item.subtitle && (
+          <p className={styles.subtitle}>{item.subtitle}</p>
+        )}
       </div>
 
-      {/* فلش */}
-      <div className={styles.arrow} aria-hidden="true">
+      <span className={styles.arrow} aria-hidden="true">
         <IoArrowBackOutline />
-      </div>
-    </a>
+      </span>
+    </Link>
   );
 }
