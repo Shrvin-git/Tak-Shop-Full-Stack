@@ -115,7 +115,7 @@
     }
   }
 
-  @media screen and (max-width: 768) {
+  @media screen and (max-width: 768px) {
       .banner-section {
           padding-top: 2.5rem;
       }
@@ -133,7 +133,7 @@
     }
   }
 
-  @media screen and (max-width: 576) {
+  @media screen and (max-width: 576px) {
     .hero-section-slider {
       height: 13.5rem !important;
       border-radius: 1rem;
