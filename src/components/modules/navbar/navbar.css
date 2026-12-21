@@ -555,6 +555,9 @@
   .navbar {
     height: 7.2rem;
   }
+    .cart{
+    display: none;
+  }
   .nav-bar__links-container {
     display: none;
   }

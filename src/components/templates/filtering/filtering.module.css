@@ -731,7 +731,7 @@ overflow: hidden;
 
   .products-filter {
     position: fixed;
-    bottom: 0;
+    bottom: -1.5rem;
     left: 0;
     right: 0;
     max-width: 100%;

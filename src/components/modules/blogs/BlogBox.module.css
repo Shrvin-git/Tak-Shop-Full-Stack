@@ -8,13 +8,12 @@
   border: 1px solid color-mix(in srgb, var(--border-color) 68%, transparent);
   border-radius: 1.4rem;
   background: var(--bg-Body);
-  box-shadow: 0 0.5rem 1.8rem rgba(38, 38, 38, 0.08);
+  
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
 .card:hover {
   border-color: color-mix(in srgb, var(--main-color) 38%, var(--border-color));
-  box-shadow: 0 1.2rem 3rem rgba(38, 38, 38, 0.14);
 }
 
 .card:focus-within {

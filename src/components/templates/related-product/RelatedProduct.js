@@ -9,7 +9,6 @@ function RelatedProduct() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -44,6 +43,12 @@ function RelatedProduct() {
         renderComponent={NewProductBox}
         loop={products.length > 1}
         autoplay={false}
+        customBreakpoints={{
+          300: { slidesPerView: 2, spaceBetween: 10 },
+          500: { slidesPerView: 3, spaceBetween: 10 },
+          768: { slidesPerView: 4, spaceBetween: 15 },
+          992: { slidesPerView: 5, spaceBetween: 20 },
+        }}
       />
     </section>
   );
